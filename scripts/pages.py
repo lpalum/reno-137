@@ -4,6 +4,8 @@ from pathlib import Path
 from shutil import copyfile, rmtree
 from tempfile import TemporaryDirectory
 
+from comparison import comparison
+
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / 'web'
 SOURCE = ROOT / 'build/existing'
@@ -56,7 +58,7 @@ openPose();window.addEventListener('hashchange',openPose);
 
 
 def assemble():
-    paths = ['index.html','workflow.html','site.css','site.js'] + ['e03/'+asset for asset in ASSETS]
+    paths = ['index.html','workflow.html','site.css','site.js','existing.jpg','option-a.jpg','option-b.jpg'] + ['e03/'+asset for asset in ASSETS]
     for path in paths:
         src=WEB/path
         if not src.is_file() or not src.stat().st_size or src.resolve()!=src:
@@ -66,7 +68,8 @@ def assemble():
     (OUTPUT/'e03').mkdir(parents=True)
     for path in paths:
         copyfile(WEB/path,OUTPUT/path)
-    print(f'Assembled {len(paths)} files in build/pages')
+    comparison(ROOT, OUTPUT)
+    print(f'Assembled {len(paths)+1} files in build/pages')
 
 
 if __name__=='__main__':

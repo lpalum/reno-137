@@ -10,6 +10,12 @@ The site is a review copy, not a construction issue or the master project record
 
 **Privacy:** A public Pages site is not access controlled. Drawings and interactive geometry can be downloaded. The HTML requests no indexing but that is not a privacy measure. Excluding files from the website does not hide items already in the public Git repository or its history. Keep private materials outside both. Obtain owner approval before publication.
 
+## Comparing the designs
+
+`compare.html#existing`, `compare.html#option-a` and `compare.html#option-b` open the three studies directly. Switch tabs without moving the camera or toggling the roof. **Rear** focuses on the changed rooms. **Copy design link** shares the design, not a camera position. The separate `e03/model.html` room tour and the drawing register remain existing-only.
+
+`make pages` runs `scripts/comparison.py` to combine the reviewed E03 baseline with just the two options and their rear roofs from `visualization/viewer/Reno.html`, the archived browser export of the original studies. It does not read `.skp` files or use the older Existing geometry. `web/compare.js` supplies the controls. After any model changes, check the three views and replace `web/existing.jpg`, `web/option-a.jpg` and `web/option-b.jpg` with matching Rear-view canvas captures before publication. The original concept geometry is not a surveyed or approved design.
+
 ## First deployment
 
 1. After approval, commit the site, its release snapshot, scripts and workflow to `main` and push. Review other uncommitted work independently; do not stage the whole working tree.
