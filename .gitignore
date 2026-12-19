@@ -10,3 +10,12 @@
 .env
 .env.*
 !.env.example
+
+# Local workbench and generated examples
+.venv/
+__pycache__/
+.pytest_cache/
+/build/
+/private/
+*.blend[0-9]
+*.FCBak

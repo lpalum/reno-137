@@ -1,0 +1,14 @@
+[project]
+name = "reno-137"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "ifcopenshell>=0.8.3", "ezdxf>=1.4", "numpy", "shapely", "trimesh",
+    "pyyaml", "pydantic>=2", "pandas", "reportlab",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
