@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Where the Reno 137 design is maintained on GitHub and how open-source tools turn the house study into an IFC model, drawings and interactive views.">
+<title>Design workflow · Reno 137</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23183c36' d='M2 36V16L20 2l18 14v20H24V22h-8v14Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+nav [aria-current]{border-bottom:2px solid var(--accent)}
+.workflow{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
+.workflow h1{font-size:clamp(48px,6vw,90px)}
+.workflow p{max-width:48ch;font-size:18px}
+.repo{background:var(--soft);padding:clamp(20px,3.5vw,54px)}
+.repo h3{font:normal clamp(18px,2vw,30px) ui-monospace,monospace;letter-spacing:-.04em;margin:14px 0 24px}
+.repo a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-weight:600}
+.repo code{font-size:13px;color:var(--muted)}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:3%;margin:42px 0 0}
+.flow li{border-top:1px solid var(--line);padding-top:20px}
+.flow h3{font-size:26px}.flow p{margin-bottom:16px}
+.tools{margin-top:36px}.tools article{display:grid;grid-template-columns:24% 32% 1fr;gap:2%;padding:24px 0;border-top:1px solid var(--line)}
+.tools h3{font-size:24px;margin:0}.tools a,.footnote a{color:var(--green);text-decoration:underline;text-underline-offset:4px}.tools a:hover,.footnote a:hover{color:var(--accent)}
+.footnote{margin-top:28px;padding:25px;background:var(--soft)}.footnote p+p{margin-top:14px}
+@media(max-width:940px){.workflow,.flow{grid-template-columns:1fr 1fr;gap:30px}.tools article{grid-template-columns:1fr 1fr;gap:12px}.tools p{grid-column:1/-1}}
+@media(max-width:740px){.workflow,.flow,.tools article{grid-template-columns:1fr}.workflow p{font-size:16px}.repo a{flex-wrap:wrap}.repo code{font-size:12px}.flow h3{margin:10px 0}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html" aria-label="Reno 137 home"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M2 32V15L19 3l17 12v17H2m6 0V18h22v14M16 32V21h6v11M36 15l10 6v11H36"/></svg>Reno 137</a>
+<nav><a href="index.html#views">Views</a><a href="index.html#drawings">Drawings</a><a href="index.html#notes">Notes</a><a href="workflow.html" aria-current="page">Workflow</a></nav><a class="model" href="e03/model.html">Open 3D<span> ↗</span></a></header>
+<main id="home">
+<section class="workflow">
+<div><div class="eyebrow"><i></i> Behind the drawings</div>
+<h1>Design workflow<span>.</span></h1>
+<p>We maintain the renovation design on GitHub. This website shows a selected revision for review. The repository records the evidence, design decisions and code behind it.</p>
+<div class="actions"><a class="button" href="https://github.com/lpalum/reno-137">Open GitHub repository <span>↗</span></a><a class="text" href="#tools">Explore the tools ↓</a></div></div>
+<div class="repo"><div class="eyebrow">GitHub &nbsp; / &nbsp; main branch</div><h3>lpalum/reno-137</h3>
+<a href="https://github.com/lpalum/reno-137/blob/main/docs/02-existing.md">Existing conditions <code>docs/02-existing.md ↗</code></a>
+<a href="https://github.com/lpalum/reno-137/blob/main/docs/decisions.md">Decision register <code>docs/decisions.md ↗</code></a>
+<a href="https://github.com/lpalum/reno-137/tree/main/scripts">Model and drawing scripts <code>scripts/ ↗</code></a>
+<a href="https://github.com/lpalum/reno-137/tree/main/web/e03">E03 review files <code>web/e03/ ↗</code></a>
+<a href="https://github.com/lpalum/reno-137/commits/main/">Revision history <code>commits ↗</code></a></div>
+</section>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; From evidence to review</div><h2>How a change reaches the site</h2>
+<ol class="flow">
+<li><div class="eyebrow">01 &nbsp; Record</div><h3>Check the source</h3><p>Compare plans, photographs and owner observations. Record what is confirmed and what still needs measuring.</p><a class="text" href="https://github.com/lpalum/reno-137/blob/main/docs/02-existing.md">Evidence register ↗</a></li>
+<li><div class="eyebrow">02 &nbsp; Model</div><h3>Build the geometry</h3><p>Python reads the original house study and applies documented corrections. The same geometry drives the BIM model, drawings and room schedule.</p><a class="text" href="https://github.com/lpalum/reno-137/blob/main/scripts/existing.py">Model generator ↗</a></li>
+<li><div class="eyebrow">03 &nbsp; Verify</div><h3>Check the exports</h3><p>Tests read the IFC and DXF files back, checking room identifiers, geometry and fixture positions. These checks cannot verify site measurements.</p><a class="text" href="https://github.com/lpalum/reno-137/blob/main/tests/test_existing.py">Model checks ↗</a></li>
+<li><div class="eyebrow">04 &nbsp; Share</div><h3>Release a snapshot</h3><p>Selected sheets, views and the interactive model are published together. A change on GitHub does not automatically change the live website.</p><a class="text" href="index.html#drawings">Drawing register →</a></li>
+</ol></section>
+<section id="tools"><div class="eyebrow">02 &nbsp; / &nbsp; Open-source tools</div><h2>The design workbench</h2>
+<div class="tools">
+<article><h3>Version control</h3><div><a href="https://git-scm.com/">Git</a></div><p>Tracks changes to design notes, generators, tests and review sets so earlier decisions can be revisited.</p></article>
+<article><h3>Automation</h3><div><a href="https://www.python.org/">Python</a> · <a href="https://docs.astral.sh/uv/">uv</a> · <a href="https://www.gnu.org/software/make/">Make</a></div><p>Python runs the generators. uv restores the locked project dependencies. Make groups the build and test commands.</p></article>
+<article><h3>Building information</h3><div><a href="https://ifcopenshell.org/">IfcOpenShell</a> · <a href="https://bonsaibim.org/">Bonsai</a> · <a href="https://www.blender.org/">Blender</a></div><p>IfcOpenShell creates and validates the IFC4 building information model. Bonsai opens it inside Blender for three-dimensional inspection.</p></article>
+<article><h3>Geometry</h3><div><a href="https://numpy.org/">NumPy</a> · <a href="https://shapely.readthedocs.io/">Shapely</a></div><p>Transform coordinates and calculate the outlines used in sections and projected elevations.</p></article>
+<article><h3>CAD and drawing sets</h3><div><a href="https://ezdxf.readthedocs.io/">ezdxf</a> · <a href="https://www.reportlab.com/opensource/">ReportLab</a> · <a href="https://pymupdf.readthedocs.io/">PyMuPDF</a></div><p>Write layered DXF plans, compose A3 architectural sheets and prepare individual PDFs and thumbnails for review.</p></article>
+<article><h3>Interactive views</h3><div><a href="https://threejs.org/">Three.js</a> · <a href="https://playwright.dev/python/">Playwright</a> · <a href="https://python-pillow.org/">Pillow</a></div><p>Three.js draws the model in the browser. Playwright captures the preset viewpoints, and Pillow prepares the gallery images.</p></article>
+<article><h3>Quality checks</h3><div><a href="https://docs.pytest.org/">pytest</a></div><p>Runs repeatable tests on the generated model, schedules and CAD exports before release.</p></article>
+<article><h3>Optional desktop CAD</h3><div><a href="https://www.freecad.org/">FreeCAD</a></div><p>Available for parametric components, joinery and technical details. It is not needed to generate or view the E03 study.</p></article>
+</div>
+<div class="footnote"><p><strong>Hosting and capture.</strong> GitHub hosts the repository, GitHub Actions runs the release workflow and GitHub Pages serves this site. The local capture step uses Google Chrome. These services and the browser are distinct from the open-source tools above.</p><p>For setup and reproduction, see the <a href="https://github.com/lpalum/reno-137/blob/main/docs/workbench.md">workbench guide</a>, <a href="https://github.com/lpalum/reno-137/blob/main/Makefile">build commands</a> and <a href="https://github.com/lpalum/reno-137/blob/main/docs/website.md">publication checklist</a>.</p></div>
+</section>
+</main><footer><span>Reno 137 &nbsp; / &nbsp; E03 &nbsp; · &nbsp; For discussion only</span><a href="#home">Back to top ↑</a></footer>
+</body></html>

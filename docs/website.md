@@ -19,7 +19,7 @@ The site is a review copy, not a construction issue or the master project record
 
 ## Updating the design
 
-- Edit `web/index.html`, `web/site.css` and `web/site.js` for presentation. Use `make pages` to assemble without regenerating design files.
+- Edit `web/index.html`, `web/site.css` and `web/site.js` for presentation. Keep `web/workflow.html` in sync with the repository paths, tools and release process. Use `make pages` to assemble without regenerating design files.
 - To replace E03 publication candidates, run `make refresh-pages` with uv and Google Chrome installed. This rebuilds the existing study and perspectives, then filters the exports into `web/e03/`. Review the result before committing: the snapshot becomes public in the repository **as soon as it is pushed**. The Pages deployment does not run CAD generators or publish unreviewed local files.
 - For a later revision, use a new revision directory and update the sheet allowlist, links, labels and checks together. Avoid changing previously shared revision content without notice. Keep private transmittal records for formal issues.
 - To restore a prior site, revert the relevant site changes on `main` and run the deployment again. To take the website down use **Settings → Pages → Unpublish site**. This does not remove public Git history.
