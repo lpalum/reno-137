@@ -27,7 +27,18 @@ def test_existing(tmp_path):
     swing, = [arc for arc in arcs if arc.dxf.center.isclose((2400,12000,0))]
     assert len(model.by_type('IfcRoof')) == 4
     assert len(doc.modelspace().query('LWPOLYLINE[layer=="E-Site"]')) == 10
-    assert len(doc.modelspace().query('LWPOLYLINE[layer=="E-Fixture"]')) == 13
+    fixtures = doc.modelspace().query('LWPOLYLINE[layer=="E-Fixture"]')
+    assert len(fixtures) == 14
+    # Cistern shares the tub wall. The pan extends left, parallel to the rear window.
+    from ifcopenshell.util.placement import get_local_placement
+    def bounds(name):
+        obj, = [o for o in model.by_type('IfcElement') if o.Name == name + ':1']
+        x,y = get_local_placement(obj.ObjectPlacement)[:2,3].round(4)
+        outline, = [p.get_points('xy') for p in fixtures if tuple(p.get_points('xy')[0]) == (x,y)]
+        return x,y,*outline[2]
+    pan, tank, tub = map(bounds, ('Toilet pan','Cistern','Bath'))
+    assert pan[2] == tank[2] == tub[2]
+    assert pan[0] < tank[0] and pan[1] == tank[1] and pan[1] > tub[3]
     viewer = (tmp_path/'existing.html').read_text()
     assert 'zi="Existing"' in viewer and '<button>Option A' not in viewer
     assert swing.start_point.isclose((2400, 12900, 0))

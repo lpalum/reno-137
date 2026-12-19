@@ -40,6 +40,13 @@ def scene(source, out, details):
             for p in pts:
                 p[0] = round(p[0]-1.25, 4)
                 p[2] = round(p[2]+.85, 4)
+        if group=='Existing' and name in ('Toilet pan','Cistern'):
+            # S05 uses X right, Z toward the street. Rotate clockwise about the
+            # original back centre, then anchor on the tub wall beyond the bath.
+            for p in pts:
+                x,_,z = p
+                p[0] = round(1.50 - (z + 3.86), 4)
+                p[2] = round(-3.20 + (x + .05), 4)
     before = before.replace('<button>Option A</button><button>Option B</button>', '')
     after = after.replace('zi="Option B"','zi="Existing"')
     viewer(out,before,after,entries,details)

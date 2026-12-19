@@ -166,7 +166,13 @@ def draw(parts, out, context, details, meshes):
                     symbol = FIXTURES[key.split(':')[0]]
                     c.setFillColor(HexColor('#F6EBD7')); c.setStrokeColor(HexColor('#A88D62')); c.setLineWidth(.5)
                     c.rect(X*mm,Y*mm,w/60*mm,d/60*mm,stroke=1,fill=1)
-                    label(X+w/120,Y+d/120-1,symbol,7,ink,True,True)
+                    if key == 'Toilet pan:1':
+                        _,_,a,b,_,cw,cd,_ = next(p for p in parts if p[1]=='Cistern:1')
+                        space.add_lwpolyline([(a,b),(a+cw,b),(a+cw,b+cd),(a,b+cd)],close=True,dxfattribs={'layer':'E-Fixture'})
+                        rect(21+a/60,45+b/60,cw/60,cd/60,'#A88D62')
+                        label(X+(a-x)/120,Y+d/120-1,symbol,7,ink,True,True)
+                    else:
+                        label(X+w/120,Y+d/120-1,symbol,7,ink,True,True)
             else:
                 layer,color = ('Wall',ink) if k=='Wall' else ('Window','#219BA9') if k=='Glass' else ('Door',rust)
                 rect(X,Y,max(.65,w/60),max(.65,d/60),color)
