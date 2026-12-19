@@ -1,0 +1,12 @@
+# macOS metadata
+.DS_Store
+._*
+
+# SketchUp automatic backups
+*.skb
+*.skp~
+
+# Local environment settings
+.env
+.env.*
+!.env.example
