@@ -27,6 +27,10 @@ To open both studies on macOS from the repository root:
 open visualization/viewer/layouts/index.html visualization/viewer/Reno.html
 ```
 
+## Companion website
+
+Run `make preview-pages` and open [the local website](http://127.0.0.1:8137/) to review the curated E03 drawings, perspectives and interactive house model. This works from the checked-in snapshot without installing CAD software. [GitHub Pages setup and publication checklist](docs/website.md). Publishing is a separate, manual action.
+
 ## BIM workbench
 
 Run `make check` from the repository root with [uv](https://docs.astral.sh/uv/) and Make installed. It restores the locked environment, creates the workspace, generates a synthetic IFC, DXF and CSV under `build/demo/`, and runs the tests. [Setup, desktop tools and verification](docs/workbench.md).

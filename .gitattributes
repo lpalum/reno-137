@@ -1,0 +1,4 @@
+# Preserve PDF cross-reference offsets and binary streams.
+*.pdf binary
+# Generated Three.js bundle includes embedded shader source.
+web/*/model.html -diff linguist-generated=true
