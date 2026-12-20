@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="A plain-language introduction to using AI and open-source software on a home renovation, with two examples you can try in your browser.">
+<title>How AI helps with a renovation · Reno 137</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23183c36' d='M2 36V16L20 2l18 14v20H24V22h-8v14Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+.guide{max-width:1120px}.guide h1{font-size:clamp(42px,5.3vw,78px);margin-top:16px}.guide h2{font-size:clamp(32px,3.7vw,52px);line-height:1.08;margin:12px 0 22px}.guide p{font-size:17px;line-height:1.65;max-width:66ch}.guide p+p{margin-top:16px}.guide section{padding:clamp(36px,5vw,68px) 0}.guide .split{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.guide figure{padding:14px}.guide figcaption{letter-spacing:.02em;text-transform:none;font:14px/1.45 Arial,sans-serif;padding:10px 3px 0}.guide svg{display:block;width:100%}.guide .story{max-width:760px;margin:auto}.guide .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0}.pair a{background:var(--soft);padding:18px}.pair img{mix-blend-mode:multiply}.pair h3{font-size:25px}.pair .text{display:inline-block;margin-top:16px}.guide blockquote{margin:22px 0;padding:22px 26px;border-left:3px solid var(--accent);background:var(--soft);font:21px/1.5 Georgia,serif}.guide details{margin-top:32px;border-top:1px solid var(--line);padding-top:16px}.guide summary{cursor:pointer;font-weight:600}.guide details p{font-size:15px;margin-top:14px}.guide details a,.guide p a{color:var(--green);text-decoration:underline;text-underline-offset:3px}.guide a:hover{color:var(--accent)}.guide .button:hover{color:white}
+@media(max-width:820px){.guide .split{grid-template-columns:1fr;gap:28px}.guide figure{max-width:540px}.guide .pair{gap:16px}}
+@media(max-width:600px){.guide .pair{grid-template-columns:1fr}.guide figure{padding:8px}.guide p{font-size:16px}}
+.guide .jump{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:22px 0;counter-reset:topic}.jump a{background:var(--soft);padding:12px 16px;font-weight:600;counter-increment:topic}.jump a:before{content:'0' counter(topic) '   ';white-space:pre;color:var(--accent);font:13px monospace}.guide .request{font-size:18px;margin-bottom:6px}.request:before{content:'ASK THE AGENT';display:block;font:600 11px/1.5 monospace;color:var(--accent);letter-spacing:.12em;margin-bottom:7px}.copy-request{display:block;margin:0 0 20px auto;padding:5px 0;font-size:14px;border-bottom:1px solid}.guide .panel{background:var(--soft);padding:clamp(18px,3vw,36px)}.guide .panel p,.guide figcaption{font:15px/1.5 Arial,sans-serif}.evidence{margin:16px 0}.evidence div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #bdc7bd;padding:14px 0}.evidence dd{font-weight:bold;white-space:nowrap;margin:0}.controls label{display:block;margin:15px 0 0;font-weight:600}.controls input[type=range]{display:block;width:100%;min-height:32px;accent-color:var(--green)}.controls input[type=checkbox]{accent-color:var(--green);width:18px;height:18px;vertical-align:middle}.guide .controls p.result{font:32px/1.15 Georgia,serif;margin:18px 0 0;color:var(--ink)}.controls button{margin-top:14px}.guide .aisle{display:flex;height:100px;background:white;border:2px solid var(--ink);margin:22px 0 10px;align-items:stretch}.aisle div{background:#b3cbc3;width:20%}.aisle div:nth-child(2){background:#c07550;width:20%;height:75%;align-self:center}.aisle div:last-child{margin-left:auto}.aisle span{flex:1;align-self:center;text-align:center;color:var(--green);overflow:hidden}.guide .choice{display:flex;gap:10px;margin:8px 0 12px}.choice button{padding:8px 18px;background:white;border-radius:3px}.choice button[aria-pressed=true]{background:var(--ink);color:white}.guide .reading{border-top:1px solid var(--line);margin:30px 0;padding-top:20px}.guide .reading h3{margin-top:0}.guide .reading p{font-size:16px}.guide .reading a{font-weight:600}.guide .panel button:focus-visible{outline:3px solid var(--accent)}
+@media(max-width:760px){.guide .jump{grid-template-columns:1fr 1fr;gap:7px}.jump a{font-size:14px;padding:10px}.jump a:before{display:block;margin-bottom:4px}}
+.beyond{padding-left:1.4em}.beyond li{margin:16px 0;color:var(--muted)}.beyond li::marker,.beyond strong{color:var(--ink);font-weight:bold}
+</style>
+<script defer src="guide.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html" aria-label="Reno 137 home"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M2 32V15L19 3l17 12v17H2m6 0V18h22v14M16 32V21h6v11M36 15l10 6v11H36"/></svg>Reno 137</a>
+<nav><a href="index.html#designs">Designs</a><a href="index.html#views">Views</a><a href="index.html#drawings">Drawings</a><a href="index.html#notes">Notes</a><a href="guide.html" aria-current="page">How AI helps</a><a href="workflow.html">Workflow</a></nav><a class="model" href="compare.html#existing">Open 3D<span> ↗</span></a></header>
+<main class="guide" id="home">
+<section class="split">
+<div><div class="eyebrow">One house &nbsp; / &nbsp; Six examples</div>
+<h1>How AI helps with a renovation<span>.</span></h1>
+<p>Ask a chatbot whether a kitchen feels too narrow and you might get a list of suggested widths. Ask an <strong>AI agent</strong> to build a tool that lets you move the counters, and you can try different widths yourself.</p>
+<p>The difference is access. With your permission, an agent can open drawings, write and run small programs, check the result and give you files to review. You decide what’s worth changing.</p>
+<p>Here are six ways to put that help to work. Each example includes a request you can borrow. The interactive examples run in your browser; they don’t send anything to an AI service.</p></div>
+<figure><img src="e03/cutaway.jpg" alt="Roof removed from the house model to show the bedrooms, living room and rear courtyard"><figcaption>The existing house, with the roof hidden so you can see how the rooms connect.</figcaption></figure>
+</section>
+<div class="jump" role="navigation" aria-label="Six examples"><a href="#example">Fix a drawing</a><a href="#evidence">Check old plans</a><a href="#kitchen">Build a kitchen tool</a><a href="#compare">Compare designs</a><a href="#try">Plan the work</a><a href="#present">Share a review</a></div>
+<section class="split" id="example">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; A real correction</div><h2>The toilet faced the wrong way.</h2>
+<p>The first drawing put the toilet against the back wall. The owner explained that it belonged on the same wall as the tub. Someone sitting down should face across the room, parallel to the back window.</p>
+<blockquote class="request">Move the toilet and tank onto the tub wall. Show me the corrected plan and 3D view. Add a check so we’ll notice if the toilet moves back.</blockquote>
+<p>The agent moved both the toilet and its tank, updated the plan and 3D view, then added a check: <strong>do the backs of the tub and toilet line up?</strong></p>
+<p>The check caught a 50 mm difference in the model. Fixing it made the drawings agree. It didn’t prove the toilet would fit. Someone still has to measure the room and locate the drain.</p>
+<div class="actions"><a class="text" href="e03/sheet-01.pdf">See the floor plan ↗</a><a class="text" href="e03/model.html#bath">Visit the bathroom in 3D ↗</a></div></div>
+<figure>
+<svg viewBox="0 0 440 300" role="img" aria-label="Before: the toilet faced down the plan. After: the tank sits against the right wall, above the tub, and the toilet faces left.">
+<defs>
+<g id="room"><rect x="5" y="32" width="176" height="206" fill="#faf9f4"/><path d="M5 238V32H181V238" stroke="#173e39" stroke-width="6" fill="none"/><path d="M55 32H134" stroke="#90c7c8" stroke-width="7"/><rect x="113" y="128" width="65" height="110" fill="#e3d8c1"/><rect x="120" y="135" width="51" height="96" rx="13" fill="#fff"/><text x="145" y="189">Tub</text></g>
+<g id="wc"><rect x="-16" y="9" width="32" height="42" rx="15" fill="white" stroke="currentColor" stroke-width="2"/><rect x="-20" y="0" width="40" height="13" rx="2" fill="currentColor"/><path d="M0 59V86M-8 78L0 86L8 78" fill="none" stroke="currentColor" stroke-width="3"/></g>
+</defs>
+<g font-family="Arial,sans-serif" font-size="17" text-anchor="middle" fill="#183c36"><g transform="translate(14 8)"><text x="93" y="18">Back window</text><use href="#room"/><use href="#wc" transform="translate(32 35)" color="#aa4e32"/><text x="93" y="272" font-weight="bold">First drawing</text></g>
+<g transform="translate(240 8)"><text x="93" y="18">Back window</text><use href="#room"/><use href="#wc" transform="translate(178 80) rotate(90)" color="#24574d"/><text x="93" y="272" font-weight="bold">Corrected</text></g></g></svg>
+<figcaption>Looking down from above. The arrows show which way a person would face. Simplified sketch, not to scale.</figcaption></figure>
+</section>
+<section class="split" id="evidence">
+<div><div class="eyebrow">02 &nbsp; / &nbsp; Check old plans</div><h2>How wide is the study?</h2>
+<p>Three sources gave three answers. Picking the biggest one could make a room look as though it fits furniture that won’t get through the door.</p>
+<blockquote class="request">Compare the old plan, the later listing and the 3D model. Show where each width came from. Don’t average them. What should I check when I visit?</blockquote>
+<p>The agent flagged a change in the floor plan. The owner confirmed the study had been separated from the hall since 2009. That explains why the older plan is misleading, but it doesn’t settle the exact width.</p></div>
+<div class="panel"><div class="eyebrow">What the records say</div><dl class="evidence"><div><dt>2009 floor plan</dt><dd>3.27 m</dd></div><div><dt>Later listing</dt><dd>2.10 m</dd></div><div><dt>Floor drawn in the 3D model</dt><dd>2.40 m</dd></div><div><dt>Usable width today</dt><dd>Unknown</dd></div></dl>
+<p><strong>Take this to the house:</strong> measure between the finished wall surfaces at both ends of the room. Mark the measurement points on a copy of the plan. A modelled floor can extend under a wall.</p></div></section>
+<section class="split" id="kitchen"><div><div class="eyebrow">03 &nbsp; / &nbsp; Make a small tool</div><h2>Can someone get past the dishwasher?</h2>
+<p>Architects have been able to automate drawings for years. What’s changed is how easily someone can describe a one-off tool in everyday language and get a working version to try.</p>
+<blockquote class="request">Build a little kitchen diagram. Let me change the room width and counter depth, then open the dishwasher. Show the space left to walk through.</blockquote>
+<p>Try the tool built for this page. With the starting values, opening the door reduces the gap from 1,900 to 1,300 mm. Now narrow the room. Would someone carrying groceries still get past the person loading it?</p>
+<p>The calculation doesn’t include people, handles or an opposite drawer. Check the actual appliance and try marking the layout on the floor with tape.</p></div>
+<form class="panel controls" id="aisle-tool"><div class="eyebrow">Kitchen sketch &nbsp; / &nbsp; Example sizes</div>
+<label for="width">Room width: <output id="width-value" for="width">3,100</output> mm</label><input id="width" type="range" min="2200" max="3800" value="3100" step="50">
+<label for="depth">Each counter: <output id="depth-value" for="depth">600</output> mm</label><input id="depth" type="range" min="500" max="750" value="600" step="25">
+<label><input id="door" type="checkbox" checked> Open dishwasher door (600 mm)</label>
+<div class="aisle" aria-hidden="true"><div></div><div></div><span>↔</span><div></div></div><p>Green: counters. Orange: open door.</p>
+<p class="result"><output id="gap" for="width depth door">1,300 mm</output> left</p><p id="math">3,100 − 600 − 600 − 600 = 1,300 mm</p>
+<button class="text" type="reset">Reset example</button><noscript><p>Enable JavaScript to change the example.</p></noscript></form></section>
+<section class="split" id="compare"><div><div class="eyebrow">04 &nbsp; / &nbsp; Compare designs</div><h2>Where should the bedroom go?</h2>
+<p>A beautiful view can make one idea look better than another just because of the camera angle. The two original SketchUp studies let us try a fairer comparison.</p>
+<blockquote class="request">Show both designs from the same spot, with the roof hidden. Let me switch between them without moving the camera. Explain which rooms have traded places.</blockquote>
+<p>The agent built a viewer using the earlier designs. It didn’t invent the alternatives. In A the bedroom is closer to the living room. In B it’s at the back. Which feels more private? Which puts the shared bathroom closer to the other bedrooms?</p>
+<div class="actions"><a class="text" href="compare.html#option-a">Compare all three in 3D ↗</a></div></div>
+<figure><div class="choice" role="group" aria-label="Compare the rear wing"><button type="button" data-option="a" aria-pressed="true">Option A</button><button type="button" data-option="b" aria-pressed="false">Option B</button></div><img id="option-view" src="option-a.jpg" loading="lazy" alt="Bedroom in the middle, family bathroom and laundry at the back"><figcaption id="option-caption" aria-live="polite">A · The family bathroom and laundry take the rear addition.</figcaption></figure></section>
+<section id="try"><div class="eyebrow">05 &nbsp; / &nbsp; Plan the work</div><h2>Which bathroom could stay open?</h2>
+<p>There’s only one bathroom today. If people stay in the house during construction, where will they shower while it’s being rebuilt?</p>
+<div class="pair">
+<a href="compare.html#option-a"><img loading="lazy" alt="Option A viewed from above, with the family bathroom at the rear" src="option-a.jpg"><h3>A · Build the family bathroom first?</h3><p>The new family bathroom would be in the addition. Could it be connected and tested before work begins on the old one?</p><span class="text">Explore Option A ↗</span></a>
+<a href="compare.html#option-b"><img loading="lazy" alt="Option B viewed from above, with the main bedroom and private bathroom at the rear" src="option-b.jpg"><h3>B · Use the new private bathroom?</h3><p>The new bedroom would have its own bathroom. Could everyone reach it safely while the middle of the house is under construction?</p><span class="text">Explore Option B ↗</span></a>
+</div>
+<div class="story"><blockquote class="request">For each option, sketch a route to a working toilet while the old bathroom is closed. List what needs to happen before demolition. Flag anything the drawings can’t tell you.</blockquote>
+<p><strong>What a useful draft would say:</strong> first locate the pipes. Then check whether the new bathroom can be connected while the old one still works. Before closing the old bathroom, test the new one and walk the route to it with the work area fenced off.</p>
+<p>That’s where the builder and plumber come in. They can check whether water and drainage can stay connected and whether people can get through safely. If neither option works, temporary facilities or time away from home may need to go in the budget.</p></div></section>
+<section class="split" id="present"><div><div class="eyebrow">06 &nbsp; / &nbsp; Share a review</div><h2>What should the builder see?</h2>
+<p>A builder looking at the kitchen needs the room layout and a clear view of the cabinets. Sending the whole project folder makes it hard to tell which files to use.</p>
+<blockquote class="request">Prepare a review set with the plan and matching kitchen views. Label the version and flag unverified dimensions. Leave out personal notes and source photos. Show me the files before publishing.</blockquote>
+<p>For this website the agent produced individual drawings, captured eight views and assembled a selection for review. A person chose when to publish. Before sharing, check every page for the right version, private information and anything that could be mistaken for instructions to build.</p>
+<div class="actions"><a class="text" href="e03/drawings.pdf">Open the review drawings ↗</a><a class="text" href="e03/perspectives.pdf">See the eight views ↗</a></div></div>
+<figure><a href="e03/model.html#kitchen"><img src="e03/kitchen.jpg" loading="lazy" alt="Open the kitchen model looking towards the rear window"></a><figcaption>Kitchen, E03. The benches are drawn on both sides. Their depths still need measuring.</figcaption></figure></section>
+<section><div class="story"><div class="eyebrow">Beyond this house</div><h2>What changes on a larger project?</h2>
+<p>Imagine renovating one floor of a hospital while the rest stays open. The same six requests still work, but the architect must name who checks each answer.</p>
+<ol class="beyond">
+<li><strong>Fix a drawing.</strong> Change a door swing in a copy of the plan. Show every room and drawing affected, so the team can review the change together.</li>
+<li><strong>Check the records.</strong> Compare the old plans with a recent survey. List differences by room number for the site team to investigate.</li>
+<li><strong>Build a tool.</strong> Replace the dishwasher with a trolley. Draw the space it needs to turn, using dimensions supplied by the equipment team. Try it with staff in a full-size mock-up.</li>
+<li><strong>Compare designs.</strong> Trace the same nurse’s trip from a room to the supply store in two layouts. Ask the nurses which trips the comparison missed.</li>
+<li><strong>Plan the work.</strong> Mark the doors that would close during each stage. Ask hospital staff and safety specialists to check the proposed temporary routes.</li>
+<li><strong>Share a review.</strong> Prepare a short set for each department. Flag changed sheets and unresolved questions before the project lead releases anything.</li>
+</ol>
+<p>The agent can repeat a check across a hundred rooms. The architect’s job is to choose a check that matters, test it in one room first and recognise when another room needs a different rule.</p></div></section>
+<section><div class="story"><div class="eyebrow">Getting started</div><h2>What does it cost to try?</h2>
+<p>You can explore this house in your browser for free. To look more closely at the model, you can use Blender and its building-design add-on, Bonsai. Both are <strong>open source</strong>: their code is available to inspect, adapt and share under their licences. You don’t need to buy a subscription for each person using them.</p>
+<p>Start with one task you expect to repeat. Count the time spent setting up, checking and correcting the result. AI services may charge fees, and you still need professional advice where the work calls for it.</p>
+<h3>Try one request on a copy</h3>
+<p>Choose an example above, copy the request and give it to an assistant that can open the files you supply. Start with one drawing. Ask for a marked-up copy and a list of assumptions before allowing any edits to the project.</p>
+<p>Give the assistant only material you have permission to share. If it can’t open the drawings, ask it to say so. Keep private project details out of public files, and have the responsible professionals review any work before it’s used to build.</p>
+<div class="actions"><a class="button" href="compare.html#existing">Compare the designs ↗</a><a class="text" href="workflow.html">See the tools and project files →</a></div>
+<div class="reading"><h3>Will AI replace architects?</h3>
+<p>Archi-Tech Network asks that question <a href="https://www.youtube.com/watch?v=X1WvG10zG-M&amp;t=1840s">at 30:40 in its one-day architecture project video ↗</a>. The challenge is a useful way to separate two questions: how fast can we produce another design, and how do we know it’s better?</p>
+<p>In this house, generating two views was the easy part. Deciding whether privacy matters more than the walk to the bathroom needs the people who live here. If you’re interested in making your own tools, explore <a href="https://archi-tech.network/">Archi-Tech Network</a> and its <a href="https://archi-tech.network/workshop/prompt-build-design-vibe-coding-for-architects">workshop on building design tools with AI</a>.</p></div>
+<details><summary>Further reading: how architects are using AI</summary>
+<p>In a <a href="https://www.aia.org/aia-architect/article/architects-are-excited-about-potential-ai-concerns-abound">2025 American Institute of Architects survey</a>, 53% of individual respondents were experimenting with AI, while 6% used it regularly.</p>
+<p>The <a href="https://www.riba.org/news/second-riba-ai-report-shows-surge-in-usage-among-uk-architects/">Royal Institute of British Architects</a> reported that the share of UK practices using AI rose from 41% in 2024 to 59% in 2025. The surveys asked different questions. Neither tells us how many firms use agents to change drawings or how much money they save.</p></details>
+</div></section>
+</main><footer><span>Reno 137 &nbsp; / &nbsp; For discussion only</span><a href="#home">Back to top ↑</a></footer>
+</body></html>
