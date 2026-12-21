@@ -10,6 +10,10 @@ The site is a review copy, not a construction issue or the master project record
 
 **Privacy:** A public Pages site is not access controlled. Drawings and interactive geometry can be downloaded. The HTML requests no indexing but that is not a privacy measure. Excluding files from the website does not hide items already in the public Git repository or its history. Keep private materials outside both. Obtain owner approval before publication.
 
+## Comparing costs
+
+`web/costs.html` explains the pricing basis and links to the original publications. `web/costs.js` holds public illustrative scenarios only, with GST included. Keep actual budgets, quotes and private workbooks out of the website. Update source dates and assumptions together. Test low, working and high; verify B’s third WC toggle, the finish credit and the plumbing break-even calculation. No controls update the 3D geometry.
+
 ## Comparing the designs
 
 `compare.html#existing`, `compare.html#option-a` and `compare.html#option-b` open the three studies directly. Switch tabs without moving the camera or toggling the roof. **Rear** focuses on the changed rooms. **Copy design link** shares the design, not a camera position. The separate `e03/model.html` room tour and the drawing register remain existing-only.

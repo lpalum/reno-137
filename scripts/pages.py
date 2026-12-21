@@ -58,7 +58,7 @@ openPose();window.addEventListener('hashchange',openPose);
 
 
 def assemble():
-    paths = ['index.html','guide.html','guide.js','workflow.html','site.css','site.js','existing.jpg','option-a.jpg','option-b.jpg'] + ['e03/'+asset for asset in ASSETS]
+    paths = ['index.html','costs.html','costs.css','costs.js','guide.html','guide.js','workflow.html','site.css','site.js','existing.jpg','option-a.jpg','option-b.jpg'] + ['e03/'+asset for asset in ASSETS]
     for path in paths:
         src=WEB/path
         if not src.is_file() or not src.stat().st_size or src.resolve()!=src:
