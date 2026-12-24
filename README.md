@@ -4,6 +4,12 @@
 
 We're exploring how to add a primary suite, separate the bathroom and laundry, and connect cooking, dining and outdoor space without losing what works in the house. Compare the current house with one AutoCAD LT design: Budget (Stage 1) leads to Proposed (Stage 2). The working DWG is private; the scope and timing of each stage are not fixed.
 
+## Project desk
+
+- **AutoCAD LT:** [Download the complete ZIP](drawings/review/R137-LT.zip) or [open the DXF folder](cad/dxf/S06/). Extract first, open `plans/A-120.dxf` for Proposed, then Save As a new DWG. [LT instructions](cad/dxf/S06/README.md).
+- **Library:** [Review sets and models](drawings/review/README.md) · [combined S06 DXF](reference/cad/S06.dxf) · [field sketches](reference/field-notes/) · [selections](schedules/selections.csv).
+- **Portal:** run `make preview-pages` then open [Project desk](http://127.0.0.1:8137/project.html). Filter the register by stage or DXF availability. No plans are authorised for construction.
+
 ## Start here
 
 1. [Review the purpose and brief](docs/01-brief.md). Mark the priorities and identify what we would trade to stay within budget.
@@ -29,15 +35,15 @@ open visualization/viewer/layouts/index.html visualization/viewer/Reno.html
 
 ## Compare Existing and Proposed locally
 
-Run `make layouts` with Node/npm, uv and the [private S06 inputs](docs/02-existing.md#ex01--existing-house-review). Open `build/layouts/compare.html` directly in a WebGL browser. The [layout comparison](docs/03-concepts.md#local-3d-comparison) is self-contained after generation. It is not part of Pages.
+Run `make layouts` with Node/npm, uv and the [reviewed S06 exchange](docs/02-existing.md#ex01--existing-house-review). Open `build/layouts/compare.html` directly in a WebGL browser. The [layout comparison](docs/03-concepts.md#local-3d-comparison) is self-contained after generation. It is not part of Pages.
 
 ## Local existing-house review
 
-`make ex01` requires the private S06 source pair. Open `build/ex01/existing.html` for the CAD cutaway and seven clear-height volumes or `build/ex01/existing.pdf` for five A3 review sheets. The roof and elevations are partial evidence diagrams. EX01 is separate from the historical E03 viewer and is not published.
+`make ex01` reads the checked-in S06 exchange. `make lt` regenerates aligned drawing candidates under `build/lt/`. Open `build/ex01/existing.html` for the CAD cutaway and seven clear-height volumes or `build/ex01/existing.pdf` for five A3 review sheets. The roof and elevations are partial evidence diagrams. EX01 is separate from the historical E03 viewer. [Review copies](drawings/review/EX01/) are available without regeneration.
 
 ## Companion website
 
-Run `make preview-pages` and open [the local website](http://127.0.0.1:8137/) to compare Existing and Proposed in 3D and explore the separate E03 room tour and drawings. The homepage uses simplified cutaways without the private CAD paths or export controls. This works from the checked-in snapshot without installing CAD software. [GitHub Pages setup and publication checklist](docs/website.md). Publishing is a separate, manual action.
+Run `make preview-pages` and open [the local website](http://127.0.0.1:8137/) to compare Existing and Proposed in 3D and explore the separate E03 room tour and drawings. The homepage uses simplified cutaways without raw CAD paths or export controls. The desk links to repository downloads, including editable geometry. This works from the checked-in snapshot without installing CAD software. [GitHub Pages setup and publication checklist](docs/website.md). Publishing is a separate, manual action.
 
 ## BIM workbench
 

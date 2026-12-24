@@ -1,5 +1,16 @@
 # Preserve PDF cross-reference offsets and binary streams.
 *.pdf binary
+# Preserve reviewed exchange bytes and embedded geometry on Windows too.
+*.dxf binary
+*.glb binary
+*.ifc -text
+*.zip binary
+# Reproducible checksums for review copies and schedule inputs.
+drawings/review/**/*.html -text -diff linguist-generated=true
+drawings/review/**/*.csv -text whitespace=cr-at-eol
+cad/dxf/S06/README.md text eol=lf
+data/field-notes.csv text eol=lf
+schedules/*.csv text eol=lf
 # Generated Three.js bundle includes embedded shader source.
 web/*/model.html -diff linguist-generated=true
 web/layout-view.js -diff linguist-generated=true

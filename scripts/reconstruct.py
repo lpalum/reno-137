@@ -16,23 +16,21 @@ from scripts.ex01_sheets import NOTICE, sheets
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build/ex01"
-SOURCE = ROOT / "build/review/plan.dxf"
-# The coordinate picks below belong to this conversion only. Fail closed on revision.
-SHA = "0b78cd6afad251eab704935ac6637add0bad2405e06d04f040650568c1f39625"
+SOURCE = ROOT / "reference/cad/S06.dxf"
+# Picks refer to the reviewed clean exchange. Validate the private DWG too if present.
+SHA = "3017ac9e1abbf64551d0c0c2857d0929fe9f088b9c0bc9ef6ecace05b34d9053"
 DWG_SHA = "a887bfa6b9f05de52b51df6b7f588ff1f54fde595fb05795ad639e36ea77cad0"
 
 
 def source():
-    if not any(
-        hashlib.sha256(p.read_bytes()).hexdigest() == DWG_SHA
-        for p in (ROOT / "drawings").glob("*.dwg")
-    ):
+    originals = list((ROOT / 'drawings').glob('*.dwg'))
+    if originals and not any(hashlib.sha256(p.read_bytes()).hexdigest() == DWG_SHA for p in originals):
         raise ValueError(
             "No matching S06 original. Reconcile the new DWG before rebuilding."
         )
     if not SOURCE.exists() or hashlib.sha256(SOURCE.read_bytes()).hexdigest() != SHA:
         raise ValueError(
-            "Expected reviewed S06 conversion build/review/plan.dxf. Re-identify controls on any new export."
+            "Expected reviewed S06 conversion reference/cad/S06.dxf. Re-identify controls on any new export."
         )
     doc = ezdxf.readfile(SOURCE)
     assert doc.units == 4

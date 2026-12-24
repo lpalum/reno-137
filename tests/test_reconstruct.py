@@ -32,9 +32,6 @@ def test_review_requires_known_conversion(tmp_path, monkeypatch):
         ex.source()
 
 
-@pytest.mark.skipif(
-    not ex.SOURCE.exists(), reason="private S06 conversion not available"
-)
 def test_layout_alignment():
     existing, proposed = layouts()
     assert len(existing) == 257 and len(proposed) == 798
@@ -53,9 +50,6 @@ def test_layout_alignment():
     assert (8953, 8737) in after - before
 
 
-@pytest.mark.skipif(
-    not ex.SOURCE.exists(), reason="private S06 conversion not available"
-)
 def test_s06_review(tmp_path):
     ex.build(tmp_path)
     with (tmp_path / "reconciliation.csv").open() as fp:

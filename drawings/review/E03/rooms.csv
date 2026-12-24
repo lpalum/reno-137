@@ -1,0 +1,10 @@
+id,room,viewer_floor,S02_listing_m,study_patch_x_mm,study_patch_y_mm,ifc_slab_guid,status
+RM01,Entry,Entry hall,,1400,7400,3$Zr019rHTtvES$C$PyrKa,unverified
+RM02,Front bedroom,Bedroom 2,3.7 x 3.6,3900,3700,294QuEpNrIkxwt$Uyc_Qhi,unverified
+RM03,Middle bedroom,Bedroom 3,3.7 x 3.6,3900,3700,3TDbFqWx5NgwoR5A4br3v5,unverified
+RM04,Living,Living,5.1 x 3.6,5300,3700,29GYLxMSzJ5vpemP50ivV6,unverified
+RM05,Study,Study,2.1 x 4.1,2400,4300,3XkTSks3TO8QhB9naUSJMT,unverified
+RM06,Hall,Hall,,1000,4300,2icbpxr7LGVObfkfV8YZUX,unverified
+RM07,Bath + laundry,Bath + laundry,,1900,4300,0TTd2ixJ5U6OyuLFUzBhvs,unverified
+RM08,Dining,Dining,3.1 x 8.2 combined,3200,6000,2dsGaGsjHU_RsYfZGareLx,unverified
+RM09,Kitchen,Kitchen,included with dining,3200,2800,2fVE3CH6fVxRRN_IjIJqr$,unverified

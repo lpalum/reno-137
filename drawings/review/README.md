@@ -1,0 +1,10 @@
+# Review library · not an issue set
+
+Start with the [AutoCAD LT instructions](../../cad/dxf/S06/README.md) or [LT ZIP](R137-LT.zip). The [file index](manifest.csv) records SHA-256 and byte lengths for this working snapshot. No technical approval, council issue, pricing authorisation or construction release is implied.
+
+- **S06** [five-plan PDF](S06/comparison.pdf) · [Budget to Proposed overlay](S06/stage-review.pdf) · [register](S06/register.pdf) · [blank field worksheet](S06/V06.pdf). Download `compare.html` for offline 3D or open the two GLBs in a compatible viewer. The box heights, fixtures and colour cues are illustrative. The front and rear ground ties, roof, side openings and second demolition scope remain open.
+- **EX01** [five-sheet PDF](EX01/existing.pdf) · [CAD checks](EX01/reconciliation.csv) · [seven IFC4 volumes](EX01/spaces.ifc). Open `existing.html` locally alongside the PDF and CSV. DXFs here are annotated 1:1 review diagrams; for editable plan layers and paper layouts use `cad/dxf/S06/`. Do not combine drawing graphics with measured walls.
+- **E03** [historical study](E03/existing.pdf). Earlier interpretation, not S06 geometry; use only for context. The site snapshot remains in `web/e03/`.
+- **Sources** [S06 editable conversion](../../reference/cad/S06.dxf) · [S07 redacted plan](../../reference/field-notes/S07-plan.jpg) · [S08 elevations](../../reference/field-notes/S08-elevations.jpg) · [transcription](../../data/field-notes.csv) · [evidence register](../../docs/02-existing.md). Identifying originals, private financial and interview records, backup files and temporary imports remain outside Git.
+
+`make lt ex01 layouts` builds local candidates in `build/` from the tracked S06 exchange. Check changed geometry, metadata, redactions, lengths, references and paper layouts before explicitly replacing review copies. Save updated GLBs via the offline viewer. `make existing` is the separate historical generator. `make library` refreshes the ZIP and checksums **from reviewed files**, not arbitrary build outputs. Never edit a released package in place.

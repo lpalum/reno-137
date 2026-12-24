@@ -4,6 +4,11 @@ from pathlib import Path
 from shutil import copyfile, rmtree
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from . import library
+else:
+    import library
+
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / 'web'
@@ -57,7 +62,9 @@ openPose();window.addEventListener('hashchange',openPose);
 
 
 def assemble():
-    paths = ['index.html','costs.html','compare.html','layout-view.js','layout-preview.png','guide.html','guide.js','workflow.html','site.css','site.js'] + ['e03/'+asset for asset in ASSETS]
+    if (WEB/'project-data.js').read_text() != library.portal():
+        raise ValueError('Drawing register or selections changed. Review and run make library.')
+    paths = ['index.html','project.html','project.css','project.js','project-data.js','costs.html','compare.html','layout-view.js','layout-preview.png','guide.html','guide.js','workflow.html','site.css','site.js'] + ['e03/'+asset for asset in ASSETS]
     for path in paths:
         src=WEB/path
         if not src.is_file() or not src.stat().st_size or src.resolve()!=src:
@@ -78,13 +85,32 @@ def assemble():
     print(f'Assembled {len(paths)} files in build/pages')
 
 
+def preview_library():
+    # Separate preview root: the Pages artifact must never include the working files.
+    from shutil import copytree
+    preview = ROOT/'build/preview'
+    if preview.exists():
+        rmtree(preview)
+    copytree(OUTPUT,preview)
+    page=preview/'project.html'
+    page.write_text(page.read_text().replace('<body>', '<body data-files="files/">',1))
+    for name in library.FILES:
+        dest=preview/'files'/name
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        dest.write_bytes(library.contents(name))
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--refresh',action='store_true',help='Replace E03 publication candidates from local exports')
-    if parser.parse_args().refresh:
+    parser.add_argument('--preview',action='store_true',help='Prepare loopback-only library preview')
+    args=parser.parse_args()
+    if args.refresh:
         with TemporaryDirectory() as tmp:
             refresh(Path(tmp))
             (WEB/'e03').mkdir(exist_ok=True)
             for asset in ASSETS:
                 copyfile(Path(tmp)/asset, WEB/'e03'/asset)
     assemble()
+    if args.preview:
+        preview_library()

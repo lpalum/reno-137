@@ -1,4 +1,4 @@
-"""Assemble the private S06 existing / final proposal cutaways. No Pages inputs."""
+"""Assemble offline S06 existing / final cutaways, separate from the Pages bundle."""
 
 import json
 import os
@@ -12,7 +12,7 @@ OUT = ROOT / "build/layouts"
 
 
 def layouts():
-    existing, base = source()  # checks private original, converted file and units
+    existing, base = source()  # checks reviewed conversion, units and optional original
     model = ezdxf.readfile(SOURCE).modelspace()
     labels = {e.dxf.text.strip().lower(): e.dxf.insert.x for e in model.query("TEXT")}
     # S06 groups are translations, not alternative scales or coordinate systems.

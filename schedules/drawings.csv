@@ -3,15 +3,15 @@ A-000,All,Cover and register,NTS,,planned,D003
 A-001,All,General notes and legends,NTS,,planned,D004
 A-010,Existing,Site plan,1:200,,awaiting survey,V01
 A-011,Proposed,Site and access,1:200,,awaiting survey,V01
-A-100,Existing,Floor plan,1:100,EX01,local trace under review,S06
+A-100,Existing,Floor plan,1:100,EX01,CAD + review trace,S06
 A-101,Existing,Roof plan,1:100,EX01,evidence diagram only,S08
-A-110,Budget,Existing to Budget demolition,1:100,,working geometry,S06
+A-110,Budget,Existing to Budget demolition,1:100,S06,draft geometry,S06
 A-111,Budget,Roof removal and retention,1:100,,awaiting measurements,V06
-A-115,Budget,Interim floor plan,1:100,,working geometry,S06
+A-115,Budget,Interim floor plan,1:100,S06,draft geometry,S06
 A-116,Budget,Interim roof plan,1:100,,awaiting measurements,V06
 A-118,Proposed,Budget to Proposed demolition,1:100,,overlay required,D004
 A-119,Proposed,Roof changes from Budget,1:100,,extent unknown,V06
-A-120,Proposed,Final floor plan,1:100,,working geometry,S06
+A-120,Proposed,Final floor plan,1:100,S06,draft geometry,S06
 A-121,Proposed,Final roof plan,1:100,,awaiting measurements,V06
 A-200,Existing,Street and rear elevations,1:100,EX01,partial controls only,S08
 A-201,Existing,Side elevations,1:100,EX01,partial controls only,S08

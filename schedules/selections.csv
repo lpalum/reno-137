@@ -1,0 +1,8 @@
+id,area,decision,check,drawing,requirement,status
+SEL01,Kitchen,Appliances and joinery,Check appliance doors against the dining route and rear doors,A-400,R04,Open
+SEL02,Family bathroom,Bath and basin,Compare retained fixtures with final waste and door positions,A-401,R03,Open
+SEL03,Ensuite,Shower and vanity,Check clearances and access from the primary bedroom,A-402,R01,Open
+SEL04,Laundry,Washer dryer and trough,Test service access and folding space with doors open,A-403,R03,Open
+SEL05,Rear openings,Door and glazing type,Confirm threshold and garden access before specifying frames,A-600,R05,Open
+SEL06,Bedrooms,Wardrobes and desks,Test occupied furniture layouts before ordering,A-601,R02,Open
+SEL07,Family spaces,Lighting and work surfaces,Test shared study space alongside family use,A-601,R06,Open

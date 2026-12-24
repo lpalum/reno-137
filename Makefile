@@ -10,7 +10,11 @@ setup:
 		visualization/blender visualization/renders visualization/glb visualization/viewer \
 		schedules reviews/coordination reviews/approvals issues
 
-.PHONY: sheets ex01 layouts viewer-tools refresh-comparison
+.PHONY: sheets ex01 layouts viewer-tools refresh-comparison lt
+lt: sheets
+	uv run --locked python -m scripts.cad_exchange
+	uv run --locked python scripts/stage_review.py reference/cad/S06.dxf
+
 viewer-tools:
 	mkdir -p build/layouts
 	npm install --prefix build/layouts --no-fund --no-audit --ignore-scripts --save-exact three@0.160.0 esbuild@0.28.2
@@ -44,14 +48,19 @@ test:
 
 check: setup demo test
 
+.PHONY: library
+library:
+	python3 scripts/library.py
+
 pages:
 	python3 scripts/pages.py
 
 refresh-pages: perspectives
 	uv run --locked --with pymupdf==2.3 python scripts/pages.py --refresh
 
-preview-pages: pages
-	python3 -m http.server 8137 --bind 127.0.0.1 --directory build/pages
+preview-pages:
+	python3 scripts/pages.py --preview
+	python3 -m http.server 8137 --bind 127.0.0.1 --directory build/preview
 
 check-bonsai: demo
 	"$(BLENDER)" --background --python-exit-code 1 --python scripts/check_bonsai.py

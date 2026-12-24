@@ -1,6 +1,6 @@
 # AutoCAD LT · working sheets
 
-Use the private S06 DWG for editing. Keep an untouched original. Generated layouts are blanks, not a replacement model. The [register](../schedules/drawings.csv) lists targets, not an issue set; blank revision means unissued. [Stage review](03-concepts.md) · [Delivery checks](04-delivery.md).
+Use the private S06 DWG for editing. Keep an untouched original. For an LT handoff, extract the [review ZIP](../drawings/review/R137-LT.zip) and follow the [file guide](../cad/dxf/S06/README.md). `make lt` builds the five editable 1:1 plans with populated A3/A1 layouts, a separate blank template and a five-plan preview under `build/lt/`. The CAD group named demo stays SK-D pending scope verification; do not use it as A-118. The [register](../schedules/drawings.csv) lists targets, not an issue set; blank revision means unissued. [Stage review](03-concepts.md) · [Delivery checks](04-delivery.md).
 
 ## Prepare a sheet
 
@@ -16,6 +16,6 @@ Use ByLayer. Proposed cut walls 0.50 mm; existing walls and roof 0.35; demolitio
 
 ## Stage overlay and fieldwork
 
-For the current five-group S06 arrangement only, run `uv run --locked python scripts/stage_review.py build/review/plan.dxf` with a local mm DXF conversion. The first review used LibreDWG 0.15; dynamic blocks may differ. `build/sheets/stage-review.pdf` compares flattened paths by translation with three front control points. The 0.1 mm rounding is for matching only, not survey accuracy. Verify changed paths in LT, especially coincident segments, omitted regions, hatch/line styles and block contents. Recheck registration on any revision. This cannot define demolition or quantities.
+For the current five-group S06 arrangement only, run `uv run --locked python scripts/stage_review.py reference/cad/S06.dxf` with the reviewed exchange. The first review used LibreDWG 0.15; dynamic blocks may differ. `build/sheets/stage-review.pdf` compares flattened paths by translation with three front control points. The 0.1 mm rounding is for matching only, not survey accuracy. Verify changed paths in LT, especially coincident segments, omitted regions, hatch/line styles and block contents. Recheck registration on any revision. This cannot define demolition or quantities.
 
 Print `build/sheets/V06.pdf` (four A4 faces). Keep marked copies private. Record the datum, sketch IDs, endpoints, photos and confidence per [V06](02-existing.md). Obtain safe survey observations of inaccessible ridges and hidden junctions. Reconcile plan diagonals and level closure before projecting openings and ground lines to elevations. Map roof planes, falls, valleys, chimneys, gutters and discharge points on A-101; check against both sections. Then compare roof retention and junctions at each stage with qualified structural and drainage designers. A-119 may be unnecessary if the final roof is achieved in Stage 1. Do not reuse E03 heights as measurements.

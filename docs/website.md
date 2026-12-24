@@ -10,6 +10,12 @@ The site is a review copy, not a construction issue or the master project record
 
 **Privacy:** A public Pages site is not access controlled. Drawings and interactive geometry can be downloaded. The HTML requests no indexing but that is not a privacy measure. Excluding files from the website does not hide items already in the public Git repository or its history. Keep private materials outside both. Obtain owner approval before publication.
 
+## Project desk
+
+`project.html` includes a filterable 28-sheet register, AutoCAD exchange files, models, outstanding selections and stage decisions. `make library` builds the LT ZIP, checksums and `web/project-data.js` from explicitly listed copies and schedules. Verify changes before promotion; generated candidates in `build/` never become review files automatically. The native DWG and full metadata-bearing conversion stay private.
+
+`make preview-pages` serves the separate `build/preview` folder on loopback with copies of the allowlisted library for testing downloads before push. `make pages` and CI assemble `build/pages` without the library. Project desk downloads on Pages point at the repository’s public `main` branch, not a frozen issue. Once pushed, anyone can obtain the listed DXFs, redacted sketches and models, even before a Pages deployment. Review this exposure separately from the viewer. Test stage and file filters, search, reset, ZIP and A-120 download before release.
+
 ## Comparing costs
 
 `web/costs.html` describes staged pricing. Do not publish private estimates. The old calculator, comparison scripts and option images are historical and excluded from assembly.
