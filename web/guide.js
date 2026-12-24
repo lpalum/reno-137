@@ -19,20 +19,6 @@ tool.addEventListener('input', recalculate);
 tool.addEventListener('reset', () => requestAnimationFrame(recalculate));
 recalculate();
 
-const options = document.querySelectorAll('[data-option]');
-for (const option of options) {
-  option.addEventListener('click', () => {
-    const choice = option.dataset.option;
-    const image = document.querySelector('#option-view');
-    image.src = `option-${choice}.jpg`;
-    image.alt = choice === 'a' ? 'Bedroom in the middle, family bathroom and laundry at the back' : 'Bedroom at the back, family bathroom and laundry in the middle';
-    document.querySelector('#option-caption').textContent = choice === 'a'
-      ? 'A · The family bathroom and laundry take the rear addition.'
-      : 'B · The main bedroom and its private bathroom take the rear addition.';
-    for (const tab of options) tab.setAttribute('aria-pressed', tab === option);
-  });
-}
-
 for (const [index, request] of document.querySelectorAll('.request').entries()) {
   const button = document.createElement('button');
   button.className = 'copy-request';

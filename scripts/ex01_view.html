@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>137 · Existing clearances / EX01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui;color:#183547;background:#f3f4ef}main{display:grid;grid-template-columns:1fr 340px;min-height:100vh}aside{padding:28px;background:white}section{position:relative;min-height:500px}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}nav,footer{position:absolute;left:18px;right:18px;display:flex;flex-wrap:wrap;gap:6px}nav{top:18px}footer{bottom:14px;font-size:13px;color:#48636d}button{font:inherit;color:inherit;background:white;border:1px solid #cad6d5;border-radius:5px;padding:7px 12px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#174d55;color:white}h1{font-size:28px;line-height:1.1;margin:15px 0}small{letter-spacing:2px;font-weight:bold;color:#00786f}p{font-size:14px;color:#516773}#key button{width:100%;text-align:left;margin:3px 0;border-left:6px solid var(--color);font-size:14px}strong{float:right}b{color:#a44727}a{color:#006b68}@media(max-width:800px){main{display:block}section{height:66vh}aside{padding:18px}nav button{font-size:13px;padding:7px}}
+</style>
+<main><section><canvas aria-label="Orbit the measured room volumes above the existing CAD plan"></canvas><nav><button id="orbit">3D</button><button id="cut">Cutaway</button><button id="plan">Plan</button><button id="side">Side</button><button id="trace">CAD only</button><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button></nav><footer>Drag to rotate · Select a room to isolate it · mm</footer></section>
+<aside><small>137 &nbsp; / &nbsp; EX01</small><h1>Existing house</h1><p>Clear-height volumes over the S06 floor plan. Local floors aligned for comparison, not surveyed levels.</p><div id="key"></div><p id="info">Select a room for its source reading.</p><p>? Check handwriting. * Wet area spans partitions. Kitchen height extended over dining for review only. Rear hall height unknown.</p><p>No wall tops, roofs or ground levels inferred. <b>Not for construction.</b></p><a href="existing.pdf">Five review drawings ↗</a> · <a href="reconciliation.csv">Checks</a></aside></main>
+<script>
+const {zones,curves}=__MODEL__;
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const colors=['#c99159','#418790','#3b737f','#246270','#81a68a','#bc7a52','#d39862'];
+let angle=.94,tilt=.8,zoom=1,selected=-1,trace=false,cut=false,drag;
+const buttons=zones.map((z,i)=>{
+ const b=document.createElement('button'); b.style.setProperty('--color',colors[i]);
+ b.innerHTML=`<strong>${z.height}${z.reading==='tentative'?'?':''}</strong>${i+1} · ${z.name}${i>=5?' *':''}`;
+ b.onclick=()=>{selected=selected===i?-1:i;trace=false;cut=false;draw()};document.querySelector('#key').append(b);return b;
+});
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,ratio=devicePixelRatio;
+ canvas.width=w*ratio;canvas.height=h*ratio;ctx.scale(ratio,ratio);
+ const c=Math.cos(angle),s=Math.sin(angle),u=Math.sin(tilt),v=Math.cos(tilt);
+ function project([x,y,z=0]){x-=4476;y-=9000;return [x*c+y*s,(x*s-y*c)*u-z*v,(-x*s+y*c)*v-z*u]}
+ const extent=curves.flatMap(([,ps])=>ps.map(p=>project(p))).concat(zones.flatMap(z=>z.poly.map(p=>project([...p,z.height]))));
+ const span=i=>[Math.min(...extent.map(p=>p[i])),Math.max(...extent.map(p=>p[i]))];
+ const [a,b]=span(0),[d,e]=span(1),k=zoom*Math.min((w-60)/(b-a),(h-145)/(e-d));
+ function xy(p){const [x,y]=project(p);return [w/2+(x-(a+b)/2)*k,h/2+12+(y-(d+e)/2)*k]}
+ function path(points,stroke,width,fill){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...xy(p)):ctx.moveTo(...xy(p)));if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+ for(const [layer,points] of curves)path(points,layer.startsWith('A-WALL')?'#173449':'#448983',layer.startsWith('A-WALL')?1.6:1);
+ if(cut){
+  const faces=curves.filter(([layer])=>layer==='A-WALLS EXISTING').map(([,p])=>{
+   const [a,b]=p;return {poly:[a,b,[...b,1100],[...a,1100]],depth:project(a)[2]+project(b)[2]};
+  });
+  for(const f of faces.sort((a,b)=>b.depth-a.depth))path(f.poly,'#153646',.8,'#afc9cc');
+ }
+ const order=zones.map((z,i)=>({i,z,depth:z.poly.reduce((a,p)=>a+project(p)[2],0)/z.poly.length})).sort((a,b)=>b.depth-a.depth);
+ for(const {i,z} of order){
+  if(trace||cut||(selected!==-1&&selected!==i))continue;
+  const top=z.poly.map(p=>[...p,z.height]);
+  for(let j=0;j<top.length;j++){
+   const l=(j+1)%top.length,A=z.poly[j],B=z.poly[l],dx=B[0]-A[0],dy=B[1]-A[1];
+   if(dx*c+dy*s>0){let face=[A,B,top[l],top[j]];path(face,'#fff',1,colors[i]);path(face,'#fff',.6,Math.abs(dx)>Math.abs(dy)?'#143d5144':'#143d5177')}
+  }
+  path(top,'#fff',1.2,colors[i]);
+  const x=top.reduce((a,p)=>a+p[0],0)/top.length,y=top.reduce((a,p)=>a+p[1],0)/top.length;
+  const [px,py]=xy([x,y,z.height]);ctx.fillStyle='white';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText(i+1,px,py+4);
+ }
+ ctx.fillStyle='#365462';ctx.font='bold 11px system-ui';ctx.textAlign='center';
+ for(const [name,y] of [['STREET',-1350],['LANE',19100]])ctx.fillText(name,...xy([4000,y]));
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',selected===i));
+ document.querySelector('#cut').setAttribute('aria-pressed',cut);
+ document.querySelector('#trace').setAttribute('aria-pressed',trace);
+ const z=zones[selected];document.querySelector('#info').textContent=cut?'Wall lines lifted to a schematic 1100 mm cut plane. No sill heights or lintels implied.':z?`${z.ref} / ${z.height} mm floor to ceiling. Transcription: ${z.reading}. Select again to show all.`:'Select a room for its source reading.';
+}
+for(const [name,a,t] of [['orbit',.94,.8],['cut',.94,.88],['plan',0,Math.PI/2],['side',Math.PI/2,.14],['trace',0,Math.PI/2]])document.getElementById(name).onclick=()=>{angle=a;tilt=t;trace=name==='trace';cut=name==='cut';selected=-1;zoom=1;draw()};
+document.querySelector('#more').onclick=()=>{zoom=Math.min(zoom*1.15,2.5);draw()};document.querySelector('#less').onclick=()=>{zoom=Math.max(zoom/1.15,.55);draw()};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt]};
+canvas.onpointermove=e=>{if(drag){angle=drag[2]+(e.clientX-drag[0])*.008;tilt=Math.min(Math.PI/2,Math.max(.09,drag[3]+(e.clientY-drag[1])*.008));draw()}};
+canvas.onlostpointercapture=()=>drag=null;window.onresize=draw;draw();
+</script></html>

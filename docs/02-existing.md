@@ -9,6 +9,33 @@
 | S03 | [Main photo](../reference/photos/main.jpg), [photo set](../reference/photos/), [map](../reference/maps/staticmap.jpeg) | Visual context only. Confirm location, direction and date before relying on an image. |
 | S04 | [Layout study](../visualization/viewer/layouts/index.html) | Interpretation of the plans. Not a measured survey. |
 | S05 | [3D house studies](../visualization/viewer/Reno.html), Existing scene only | Geometry source, not independent evidence of room sizes. |
+| S06 | Owner-supplied working DWG in `drawings/` (AutoCAD LT; revision unconfirmed) | Model space in mm: existing, demo - budget, demo, budget and proposed. Verify blocks in native CAD. Not a survey; reconcile with S07–S08. See [D004](decisions.md). |
+| S07 | Annotated floor plan · local `reference/surveys/field-notes/S07-plan.jpg` | Owner confirms the handwritten measurements describe the existing house. The printed red alterations are proposals, not evidence of existing walls or fixtures. |
+| S08 | Roof and elevation sketches · local `reference/surveys/field-notes/S08-elevations.jpg` | Rear elevation from the backyard (top), side profile and front gable (bottom). Exterior heights measured from local ground, not finished floor. Confirm individual endpoints. |
+
+Do not assume `demo` shows removals from Budget. It appears to start from existing conditions. Overlay Budget and Proposed before defining second-stage demolition. E03 and the earlier option models have not been reconciled with S06.
+
+## Handwritten field notes · S07–S08
+
+[Transcription CSV](../data/field-notes.csv) · All entries are unverified estimates. `clear` and `tentative` describe legibility, not accuracy. Lengths assumed mm and angles degrees. Measurement date, method, observer, checker and datum unknown. Original photos remain private with GPS metadata; local review copies have metadata removed and room names masked. Some marginal notes are unresolved. No lengths scaled from images. The S07 note appears to include frames and mouldings in door/window dimensions; confirm before comparing with clear openings.
+
+- Rear chains: 848 + 1,930 + 715 = 3,493 mm and 2,090 + 1,025 + 2,345 = 5,460 mm. Side chain: 6,690 + 7,850 + 1,300 = 15,840 mm. Arithmetic supports the readings, not the endpoints. The rear faces may be offset; do not combine as one building width.
+- P30–P32 total 5,152 mm vs P23 at 5,140 mm. Check finishes and endpoints before reconciling the 12 mm difference. P01 at 5,410 mm and E07 at a possible 5,460 mm are on different faces. Check against the working plan separately.
+- **Owner clarification 2026-12-24:** The S07 cross/circle marks floor-to-ceiling heights (P04, P13, P15, P25, P28, P35, P40). The upper S08 elevation looks at the rear from the backyard; the lower sketch shows the front gable. This confirms meanings, not individual readings. P04 and P25 remain tentative. Room heights do not establish wall heads or a common floor level.
+- **Owner clarification 2026-12-24:** S07 measures the existing house. E31 is a 600 mm eave overhang at the illustrated detail only. S08 exterior heights use local ground level. E28 is a relative roof rise, not a ground-to-ridge height. For the longitudinal section, tie ground at the front and rear measurement points to one finished floor benchmark and record any internal floor steps. Do not assume level ground.
+- Resolve competing pitch notes by roof plane. Do not apply 30° universally or use E14 as window height without a head/sill check. EX01 is an internal review, not validation of these readings.
+
+## EX01 · Existing house review
+
+**2026-12-24 / local only / not for construction.** This is the working comparison for the existing house, not an update to the E03 publication. `make ex01` writes disposable files to `build/ex01/`. Preserve markup separately. Open `existing.pdf`, one of the five sheet-numbered DXFs (flattened annotated model space, not LT layouts), `existing.html`, `spaces.ifc` or `reconciliation.csv`. No issue or approval is implied by the study code in the [register](../schedules/drawings.csv).
+
+- **Inputs and authority:** S06 remains the working plan; do not edit generated files as masters. Use the original private DWG in `drawings/` and `build/review/plan.dxf` generated locally with LibreDWG 0.15 (`dwg2dxf -o build/review/plan.dxf drawings/*.dwg` with one matching file, only if the destination is absent). The generator checks both file digests. A different conversion or revision requires reviewing the existing-group bounds, picks, room profiles and elevations, not just replacing the hashes. Geometry is hand-selected from S06; blocks are decomposed, curves flattened and REGION omitted. Verify native blocks, side windows and kitchen fittings in LT. Do not assume missing geometry means absence on site.
+- **Coordinates:** S06 front-left outside wall corner is the local plan origin; +X right looking in from the street, +Y to lane, +Z up. North and survey coordinates unknown. Model units mm. Local floors aligned at zero for comparison only. S08 ground references remain independent. The E03 origin was different. Do not overlay by world coordinates.
+- **A-100:** 41 paired comparisons, 26 equal numerically and 15 different. Recheck frontage P01 (+60.5 mm CAD minus note; verandah vs wall), second bedroom depth P12 (+57 mm), study width P26 (−16 mm) and E26 (+72 mm assuming street to study rear). E07 closes overall but E09/E10 exchange 20 mm. Resolve frame conventions, finishes and endpoints before moving walls. Unpaired lengths are listed separately in the same CSV; angles remain in the field register.
+- **A-300 and IFC4:** three longitudinal cuts show clear heights, not structural sections. Seven generated IfcSpace volumes use selected clear faces and S07 heights. RM01–RM05 follow the room names, not E03 element identity. WET includes internal subdivisions and WING extends the kitchen height across dining as a visual proxy. No rear passage volume, wall solids, roof, foundations or quantities. IDs are stable within this separate space study. The browser cutaway lifts S06 wall lines to an illustrative 1,100 mm only. The viewer is not an IFC editor.
+- **A-200 / A-201 / A-101:** partial front, rear and side controls and roof evidence, not complete elevations or roof design. Front gable rise is detached from uncertain supports. Neither recorded angle pair projects E15–E16 to the 3,493 mm rear wall width under the full-slope interpretation. Check which planes the readings describe, eave endpoints, pitch reference and actual ridge position. Tie front and rear ground observations to finished floors, check floor steps, side openings, roof junctions, stacks and drainage before closing the envelope. V01, V02 and V06 remain open.
+
+E03 sheets, IFC, website views and quantities have not been reconciled to EX01. Budget and Proposed are excluded. Do not transfer this geometry to pricing, demolition or proposed work without resolving discrepancies and technical review.
 
 ## E03 · Existing house and site study
 
@@ -40,6 +67,7 @@ All open. For each result record **value and units, endpoints or datum, source I
 
 | ID | Evidence needed | Decision affected |
 | --- | --- | --- |
+| V06 | Partial notes received (S07–S08). Verify wall offsets, ground, eaves and ridge heights relative to a common floor datum, overhangs, opening heads and sills. | Roof plan and elevations |
 | V01 | Confirm boundaries, orientation, levels, yard depth and buildable area with an appropriate survey. S04 flags 7.1 m as yard depth, not lot width. Do not use either interpretation for set-out. | Whether an addition fits |
 | V02 | Measure rear rooms, wall thicknesses, living–dining opening, courtyard wall and doors from common reference points. | Kitchen, furniture and circulation |
 | V03 | Plot parked car, lane access, clearances and proposed rear threshold levels. | Parking versus outdoor living |

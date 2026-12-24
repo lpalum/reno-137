@@ -12,13 +12,11 @@ The site is a review copy, not a construction issue or the master project record
 
 ## Comparing costs
 
-`web/costs.html` explains the pricing basis and links to the original publications. `web/costs.js` holds public illustrative scenarios only, with GST included. Keep actual budgets, quotes and private workbooks out of the website. Update source dates and assumptions together. Test low, working and high; verify B’s third WC toggle, the finish credit and the plumbing break-even calculation. No controls update the 3D geometry.
+`web/costs.html` describes staged pricing. Do not publish private estimates. The old calculator, comparison scripts and option images are historical and excluded from assembly.
 
-## Comparing the designs
+## Current design
 
-`compare.html#existing`, `compare.html#option-a` and `compare.html#option-b` open the three studies directly. Switch tabs without moving the camera or toggling the roof. **Rear** focuses on the changed rooms. **Copy design link** shares the design, not a camera position. The separate `e03/model.html` room tour and the drawing register remain existing-only.
-
-`make pages` runs `scripts/comparison.py` to combine the reviewed E03 baseline with just the two options and their rear roofs from `visualization/viewer/Reno.html`, the archived browser export of the original studies. It does not read `.skp` files or use the older Existing geometry. `web/compare.js` supplies the controls. After any model changes, check the three views and replace `web/existing.jpg`, `web/option-a.jpg` and `web/option-b.jpg` with matching Rear-view canvas captures before publication. The original concept geometry is not a surveyed or approved design.
+`index.html#designs` describes the current house and one staged renovation. Old `compare.html` bookmarks display a retirement notice. The tour and drawings are existing-only E03, not S06. Never add the working CAD or local review exports to Pages without separate review and permission.
 
 ## First deployment
 
@@ -29,7 +27,7 @@ The site is a review copy, not a construction issue or the master project record
 
 ## Updating the design
 
-- Edit `web/index.html`, `web/site.css` and `web/site.js` for presentation. `web/guide.html` and `web/guide.js` present six examples. Test the six copy buttons, kitchen calculator (1,300 mm with the example door open, 1,900 mm closed), reset and both design previews. These are browser-only interactions, not a live agent or verified site measurements. It uses public examples only; never copy the private orientation guide or interview into the site. Keep `web/workflow.html` in sync with the repository paths, tools and release process. Use `make pages` to assemble without regenerating design files.
+- Edit `web/index.html`, `web/site.css` and `web/site.js` for presentation. `web/guide.html` and `web/guide.js` present six examples. Test the six copy buttons, kitchen calculator (1,300 mm with the example door open, 1,900 mm closed), reset and stage links. These are browser-only interactions, not a live agent or verified site measurements. It uses public examples only; never copy the private orientation guide or interview into the site. Keep `web/workflow.html` in sync with the repository paths, tools and release process. Use `make pages` to assemble without regenerating design files.
 - To replace E03 publication candidates, run `make refresh-pages` with uv and Google Chrome installed. This rebuilds the existing study and perspectives, then filters the exports into `web/e03/`. Review the result before committing: the snapshot becomes public in the repository **as soon as it is pushed**. The Pages deployment does not run CAD generators or publish unreviewed local files.
 - For a later revision, use a new revision directory and update the sheet allowlist, links, labels and checks together. Avoid changing previously shared revision content without notice. Keep private transmittal records for formal issues.
 - To restore a prior site, revert the relevant site changes on `main` and run the deployment again. To take the website down use **Settings → Pages → Unpublish site**. This does not remove public Git history.

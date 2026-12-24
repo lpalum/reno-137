@@ -1,14 +1,14 @@
 # Reno 137 · Home renovation
 
-**Stage: brief and concept exploration · Not for construction**
+**Stage: one selected design · feasibility and staging · Not for construction**
 
-We're exploring how to add a primary suite, separate the bathroom and laundry, and connect cooking, dining and outdoor space without losing what works in the house. These are **draft goals**. The first decision is what the renovation must achieve, not where to put the walls.
+We're exploring how to add a primary suite, separate the bathroom and laundry, and connect cooking, dining and outdoor space without losing what works in the house. Compare the current house with one AutoCAD LT design: Budget (Stage 1) leads to Proposed (Stage 2). The working DWG is private; the scope and timing of each stage are not fixed.
 
 ## Start here
 
 1. [Review the purpose and brief](docs/01-brief.md). Mark the priorities and identify what we would trade to stay within budget.
-2. [Compare the three approaches](docs/03-concepts.md). Open [the schematic plans](visualization/viewer/layouts/index.html) and [the 3D house studies](visualization/viewer/Reno.html) locally in a browser. GitHub displays the HTML source, not the interactive views.
-3. [Check what we actually know](docs/02-existing.md) and [record decisions](docs/decisions.md). The study favours B; no option is recorded as approved.
+2. [Review the stage transition](docs/03-concepts.md) and [drawing register](schedules/drawings.csv). Run `make sheets` for [AutoCAD LT layouts and the field worksheet](docs/drafting.md).
+3. [Check the evidence](docs/02-existing.md) and [decisions D003–D004](docs/decisions.md). Initial measurements are in. Check the [EX01 existing-house review](docs/02-existing.md#ex01--existing-house-review) against site before developing the roof.
 4. [Track the path to construction](docs/04-delivery.md). The eventual deliverable is a coordinated, reviewed set of documents and data, not just a model.
 
 ## Where things live
@@ -17,15 +17,19 @@ We're exploring how to add a primary suite, separate the bathroom and laundry, a
 | --- | --- |
 | [docs/](docs/) | Working brief, evidence, option comparison, decisions and delivery plan. Update these as the project changes. |
 | [reference/](reference/) | Original [plans](reference/floorplans/), [photos](reference/photos/) and [map](reference/maps/). See the [source index](docs/02-existing.md) before relying on them. |
-| [visualization/viewer/](visualization/viewer/) | 2D and 3D concept studies. The [archived ZIP](visualization/viewer/archive/Reno.html.zip) is a snapshot, not the working copy. |
-| [cad/sketchup/](cad/sketchup/) | Original models, [street preview](cad/sketchup/preview-detailed-street.png), [Option B cutaway](cad/sketchup/preview-detailed-cutaway-option-b.png) and historical backups. |
+| [visualization/viewer/](visualization/viewer/) | Superseded 2D and 3D studies. The [archived ZIP](visualization/viewer/archive/Reno.html.zip) is a snapshot, not the working copy. |
+| [cad/sketchup/](cad/sketchup/) | Historical models, [street preview](cad/sketchup/preview-detailed-street.png), [Option B cutaway](cad/sketchup/preview-detailed-cutaway-option-b.png) and historical backups. |
 | [AGENTS.md](AGENTS.md) | Instructions for assistants working on the project. |
 
-To open both studies on macOS from the repository root:
+Historical only — open the superseded studies on macOS from the repository root:
 
 ```sh
 open visualization/viewer/layouts/index.html visualization/viewer/Reno.html
 ```
+
+## Local existing-house review
+
+`make ex01` requires the private S06 source pair. Open `build/ex01/existing.html` for the CAD cutaway and seven clear-height volumes or `build/ex01/existing.pdf` for five A3 review sheets. The roof and elevations are partial evidence diagrams. EX01 is separate from the historical E03 viewer and is not published.
 
 ## Companion website
 

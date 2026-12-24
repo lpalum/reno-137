@@ -19,7 +19,7 @@
 </head>
 <body>
 <header><a class="brand" href="index.html" aria-label="Reno 137 home"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M2 32V15L19 3l17 12v17H2m6 0V18h22v14M16 32V21h6v11M36 15l10 6v11H36"/></svg>Reno 137</a>
-<nav><a href="index.html#designs">Designs</a><a href="index.html#views">Views</a><a href="index.html#drawings">Drawings</a><a href="costs.html">Costs</a><a href="guide.html" aria-current="page">How AI helps</a><a href="workflow.html">Workflow</a></nav><a class="model" href="compare.html#existing">Open 3D<span> ↗</span></a></header>
+<nav><a href="index.html#designs">Designs</a><a href="index.html#views">Views</a><a href="index.html#drawings">Drawings</a><a href="costs.html">Costs</a><a href="guide.html" aria-current="page">How AI helps</a><a href="workflow.html">Workflow</a></nav><a class="model" href="e03/model.html">Open 3D<span> ↗</span></a></header>
 <main class="guide" id="home">
 <section class="split">
 <div><div class="eyebrow">One house &nbsp; / &nbsp; Six examples</div>
@@ -29,7 +29,7 @@
 <p>Here are six ways to put that help to work. Each example includes a request you can borrow. The interactive examples run in your browser; they don’t send anything to an AI service.</p></div>
 <figure><img src="e03/cutaway.jpg" alt="Roof removed from the house model to show the bedrooms, living room and rear courtyard"><figcaption>The existing house, with the roof hidden so you can see how the rooms connect.</figcaption></figure>
 </section>
-<div class="jump" role="navigation" aria-label="Six examples"><a href="#example">Fix a drawing</a><a href="#evidence">Check old plans</a><a href="#kitchen">Build a kitchen tool</a><a href="#compare">Compare designs</a><a href="#try">Plan the work</a><a href="#present">Share a review</a></div>
+<div class="jump" role="navigation" aria-label="Six examples"><a href="#example">Fix a drawing</a><a href="#evidence">Check old plans</a><a href="#kitchen">Build a kitchen tool</a><a href="#compare">Compare stages</a><a href="#try">Plan the work</a><a href="#present">Share a review</a></div>
 <section class="split" id="example">
 <div><div class="eyebrow">01 &nbsp; / &nbsp; A real correction</div><h2>The toilet faced the wrong way.</h2>
 <p>The first drawing put the toilet against the back wall. The owner explained that it belonged on the same wall as the tub. Someone sitting down should face across the room, parallel to the back window.</p>
@@ -66,21 +66,17 @@
 <div class="aisle" aria-hidden="true"><div></div><div></div><span>↔</span><div></div></div><p>Green: counters. Orange: open door.</p>
 <p class="result"><output id="gap" for="width depth door">1,300 mm</output> left</p><p id="math">3,100 − 600 − 600 − 600 = 1,300 mm</p>
 <button class="text" type="reset">Reset example</button><noscript><p>Enable JavaScript to change the example.</p></noscript></form></section>
-<section class="split" id="compare"><div><div class="eyebrow">04 &nbsp; / &nbsp; Compare designs</div><h2>Where should the bedroom go?</h2>
-<p>A beautiful view can make one idea look better than another just because of the camera angle. The two original SketchUp studies let us try a fairer comparison.</p>
-<blockquote class="request">Show both designs from the same spot, with the roof hidden. Let me switch between them without moving the camera. Explain which rooms have traded places.</blockquote>
-<p>The agent built a viewer using the earlier designs. It didn’t invent the alternatives. In A the bedroom is closer to the living room. In B it’s at the back. Which feels more private? Which puts the shared bathroom closer to the other bedrooms?</p>
-<div class="actions"><a class="text" href="compare.html#option-a">Compare all three in 3D ↗</a></div></div>
-<figure><div class="choice" role="group" aria-label="Compare the rear wing"><button type="button" data-option="a" aria-pressed="true">Option A</button><button type="button" data-option="b" aria-pressed="false">Option B</button></div><img id="option-view" src="option-a.jpg" loading="lazy" alt="Bedroom in the middle, family bathroom and laundry at the back"><figcaption id="option-caption" aria-live="polite">A · The family bathroom and laundry take the rear addition.</figcaption></figure></section>
+<section class="split" id="compare"><div><div class="eyebrow">04 &nbsp; / &nbsp; Compare stages</div><h2>What would we remove twice?</h2>
+<p>The second demolition plan needs to start from the interim house, not the original house.</p>
+<blockquote class="request">Overlay Budget and Proposed on the unchanged front rooms. Flag walls, doors and fixtures added in Stage 1 that move in Stage 2. List uncertain matches separately.</blockquote>
+<a class="text" href="index.html#designs">Review the stages →</a></div>
+<figure><img src="e03/plan.jpg" alt="Existing E03 plan"><figcaption>Existing study only. Check changes against the working CAD plans.</figcaption></figure></section>
 <section id="try"><div class="eyebrow">05 &nbsp; / &nbsp; Plan the work</div><h2>Which bathroom could stay open?</h2>
 <p>There’s only one bathroom today. If people stay in the house during construction, where will they shower while it’s being rebuilt?</p>
-<div class="pair">
-<a href="compare.html#option-a"><img loading="lazy" alt="Option A viewed from above, with the family bathroom at the rear" src="option-a.jpg"><h3>A · Build the family bathroom first?</h3><p>The new family bathroom would be in the addition. Could it be connected and tested before work begins on the old one?</p><span class="text">Explore Option A ↗</span></a>
-<a href="compare.html#option-b"><img loading="lazy" alt="Option B viewed from above, with the main bedroom and private bathroom at the rear" src="option-b.jpg"><h3>B · Use the new private bathroom?</h3><p>The new bedroom would have its own bathroom. Could everyone reach it safely while the middle of the house is under construction?</p><span class="text">Explore Option B ↗</span></a>
-</div>
-<div class="story"><blockquote class="request">For each option, sketch a route to a working toilet while the old bathroom is closed. List what needs to happen before demolition. Flag anything the drawings can’t tell you.</blockquote>
+<p>Can the family bathroom stay connected during Stage 1? Could everyone safely reach the ensuite during Stage 2?</p>
+<div class="story"><blockquote class="request">For each stage, sketch a route to a working toilet while the old bathroom is closed. List what needs to happen before demolition. Flag anything the drawings can’t tell you.</blockquote>
 <p><strong>What a useful draft would say:</strong> first locate the pipes. Then check whether the new bathroom can be connected while the old one still works. Before closing the old bathroom, test the new one and walk the route to it with the work area fenced off.</p>
-<p>That’s where the builder and plumber come in. They can check whether water and drainage can stay connected and whether people can get through safely. If neither option works, temporary facilities or time away from home may need to go in the budget.</p></div></section>
+<p>That’s where the builder and plumber come in. They can check whether water and drainage can stay connected and whether people can get through safely. If either stage leaves a gap, temporary facilities or time away from home may need to go in the budget.</p></div></section>
 <section class="split" id="present"><div><div class="eyebrow">06 &nbsp; / &nbsp; Share a review</div><h2>What should the builder see?</h2>
 <p>A builder looking at the kitchen needs the room layout and a clear view of the cabinets. Sending the whole project folder makes it hard to tell which files to use.</p>
 <blockquote class="request">Prepare a review set with the plan and matching kitchen views. Label the version and flag unverified dimensions. Leave out personal notes and source photos. Show me the files before publishing.</blockquote>
@@ -104,7 +100,7 @@
 <h3>Try one request on a copy</h3>
 <p>Choose an example above, copy the request and give it to an assistant that can open the files you supply. Start with one drawing. Ask for a marked-up copy and a list of assumptions before allowing any edits to the project.</p>
 <p>Give the assistant only material you have permission to share. If it can’t open the drawings, ask it to say so. Keep private project details out of public files, and have the responsible professionals review any work before it’s used to build.</p>
-<div class="actions"><a class="button" href="compare.html#existing">Compare the designs ↗</a><a class="text" href="workflow.html">See the tools and project files →</a></div>
+<div class="actions"><a class="button" href="index.html#designs">Review the stages ↗</a><a class="text" href="workflow.html">See the tools and project files →</a></div>
 <div class="reading"><h3>Will AI replace architects?</h3>
 <p>Archi-Tech Network asks that question <a href="https://www.youtube.com/watch?v=X1WvG10zG-M&amp;t=1840s">at 30:40 in its one-day architecture project video ↗</a>. The challenge is a useful way to separate two questions: how fast can we produce another design, and how do we know it’s better?</p>
 <p>In this house, generating two views was the easy part. Deciding whether privacy matters more than the walk to the bathroom needs the people who live here. If you’re interested in making your own tools, explore <a href="https://archi-tech.network/">Archi-Tech Network</a> and its <a href="https://archi-tech.network/workshop/prompt-build-design-vibe-coding-for-architects">workshop on building design tools with AI</a>.</p></div>

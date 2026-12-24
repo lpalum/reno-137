@@ -6,6 +6,16 @@
 *.skb
 *.skp~
 
+# Private field photos (location metadata) and local working copies
+/reference/1000070873.jpg
+/reference/1000070874.jpg
+/reference/surveys/field-notes/
+
+# Private working CAD and automatic backups
+/drawings/*.[dD][wW][gG]
+/drawings/*.bak
+/drawings/*.dwl*
+
 # Local environment settings
 .env
 .env.*

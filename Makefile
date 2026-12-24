@@ -10,6 +10,13 @@ setup:
 		visualization/blender visualization/renders visualization/glb visualization/viewer \
 		schedules reviews/coordination reviews/approvals issues
 
+.PHONY: sheets ex01
+ex01:
+	uv run --locked python -m scripts.reconstruct
+
+sheets:
+	uv run --locked python scripts/sheets.py
+
 demo:
 	uv run --locked python scripts/demo.py
 

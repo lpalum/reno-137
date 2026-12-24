@@ -28,12 +28,12 @@ nav [aria-current]{border-bottom:2px solid var(--accent)}
 </head>
 <body>
 <header><a class="brand" href="index.html" aria-label="Reno 137 home"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M2 32V15L19 3l17 12v17H2m6 0V18h22v14M16 32V21h6v11M36 15l10 6v11H36"/></svg>Reno 137</a>
-<nav><a href="index.html#designs">Designs</a><a href="index.html#views">Views</a><a href="index.html#drawings">Drawings</a><a href="costs.html">Costs</a><a href="guide.html">How AI helps</a><a href="workflow.html" aria-current="page">Workflow</a></nav><a class="model" href="compare.html#existing">Open 3D<span> ↗</span></a></header>
+<nav><a href="index.html#designs">Designs</a><a href="index.html#views">Views</a><a href="index.html#drawings">Drawings</a><a href="costs.html">Costs</a><a href="guide.html">How AI helps</a><a href="workflow.html" aria-current="page">Workflow</a></nav><a class="model" href="e03/model.html">Open 3D<span> ↗</span></a></header>
 <main id="home">
 <section class="workflow">
 <div><div class="eyebrow"><i></i> Behind the drawings</div>
 <h1>Design workflow<span>.</span></h1>
-<p>We maintain the renovation design on GitHub. This website shows a selected revision for review. The repository records the evidence, design decisions and code behind it.</p>
+<p>The staged design is maintained privately in AutoCAD LT. This website shows the earlier existing-house study for review. The repository records the evidence, design decisions and code behind it.</p>
 <div class="actions"><a class="button" href="https://github.com/lpalum/reno-137">Open GitHub repository <span>↗</span></a><a class="text" href="#tools">Explore the tools ↓</a></div></div>
 <div class="repo"><div class="eyebrow">GitHub &nbsp; / &nbsp; main branch</div><h3>lpalum/reno-137</h3>
 <a href="https://github.com/lpalum/reno-137/blob/main/docs/02-existing.md">Existing conditions <code>docs/02-existing.md ↗</code></a>
@@ -50,7 +50,7 @@ nav [aria-current]{border-bottom:2px solid var(--accent)}
 <li><div class="eyebrow">04 &nbsp; Share</div><h3>Release a snapshot</h3><p>Selected sheets, views and the interactive model are published together. A change on GitHub does not automatically change the live website.</p><a class="text" href="index.html#drawings">Drawing register →</a></li>
 </ol></section>
 <p class="footnote">Prefer a walkthrough without the software terms? <a href="guide.html">Try six examples of working with an AI agent →</a></p>
-<section id="tools"><div class="eyebrow">02 &nbsp; / &nbsp; Open-source tools</div><h2>The design workbench</h2>
+<section id="tools"><div class="eyebrow">02 &nbsp; / &nbsp; Design tools</div><h2>The design workbench</h2>
 <div class="tools">
 <article><h3>Version control</h3><div><a href="https://git-scm.com/">Git</a></div><p>Tracks changes to design notes, generators, tests and review sets so earlier decisions can be revisited.</p></article>
 <article><h3>Automation</h3><div><a href="https://www.python.org/">Python</a> · <a href="https://docs.astral.sh/uv/">uv</a> · <a href="https://www.gnu.org/software/make/">Make</a></div><p>Python runs the generators. uv restores the locked project dependencies. Make groups the build and test commands.</p></article>
@@ -59,6 +59,7 @@ nav [aria-current]{border-bottom:2px solid var(--accent)}
 <article><h3>CAD and drawing sets</h3><div><a href="https://ezdxf.readthedocs.io/">ezdxf</a> · <a href="https://www.reportlab.com/opensource/">ReportLab</a> · <a href="https://pymupdf.readthedocs.io/">PyMuPDF</a></div><p>Write layered DXF plans, compose A3 architectural sheets and prepare individual PDFs and thumbnails for review.</p></article>
 <article><h3>Interactive views</h3><div><a href="https://threejs.org/">Three.js</a> · <a href="https://playwright.dev/python/">Playwright</a> · <a href="https://python-pillow.org/">Pillow</a></div><p>Three.js draws the model in the browser. Playwright captures the preset viewpoints, and Pillow prepares the gallery images.</p></article>
 <article><h3>Quality checks</h3><div><a href="https://docs.pytest.org/">pytest</a></div><p>Runs repeatable tests on the generated model, schedules and CAD exports before release.</p></article>
+<article><h3>Working drawings</h3><p>AutoCAD LT holds the existing, Budget and Proposed plans. The E03 model is not a conversion of these drawings.</p></article>
 <article><h3>Optional desktop CAD</h3><div><a href="https://www.freecad.org/">FreeCAD</a></div><p>Available for parametric components, joinery and technical details. It is not needed to generate or view the E03 study.</p></article>
 </div>
 <div class="footnote"><p><strong>Hosting and capture.</strong> GitHub hosts the repository, GitHub Actions runs the release workflow and GitHub Pages serves this site. The local capture step uses Google Chrome. These services and the browser are distinct from the open-source tools above.</p><p>For setup and reproduction, see the <a href="https://github.com/lpalum/reno-137/blob/main/docs/workbench.md">workbench guide</a>, <a href="https://github.com/lpalum/reno-137/blob/main/Makefile">build commands</a> and <a href="https://github.com/lpalum/reno-137/blob/main/docs/website.md">publication checklist</a>.</p></div>

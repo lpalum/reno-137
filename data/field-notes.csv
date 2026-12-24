@@ -1,0 +1,79 @@
+id,source,location,annotation,value,unit,reading,note
+P01,S07,Front,Overall across verandah,5410,mm,clear,Confirm endpoints
+P02,S07,Front bedroom,Across,3646,mm,clear,Inside room
+P03,S07,Front bedroom,Along,3624,mm,clear,Inside room
+P04,S07,Front bedroom,Floor-to-ceiling height,3286,mm,tentative,Check digits
+P05,S07,Front bedroom,Rear wall to fireplace,2563,mm,clear,
+P06,S07,Front bedroom,Fireplace diagonal,1530,mm,clear,
+P07,S07,Front bedroom,Side wall to fireplace,2553,mm,clear,
+P08,S07,Front bedroom,Window,1900,mm,clear,Check frame convention
+P09,S07,Front bedroom,Window offset side wall,890,mm,clear,To frame
+P10,S07,Front bedroom,Window offset robe side,253,mm,clear,Check reference
+P11,S07,Second bedroom,Across,3652,mm,clear,
+P12,S07,Second bedroom,Along,3607,mm,clear,
+P13,S07,Second bedroom,Floor-to-ceiling height,3290,mm,clear,
+P14,S07,Hall,Width,1350,mm,clear,
+P15,S07,Hall,Floor-to-ceiling height,3310,mm,clear,
+P16,S07,Hall,Front to first bedroom door,2282,mm,clear,
+P17,S07,Hall,First bedroom door,950,mm,clear,Not clear opening
+P18,S07,Hall,Between bedroom doors,2820,mm,tentative,Check digits
+P19,S07,Hall,Second bedroom door,950,mm,clear,Not clear opening
+P20,S07,Hall,Long dimension,7408,mm,clear,Endpoints unclear
+P21,S07,Entry side,INT,11180,mm,clear,Front to rear of living area
+P22,S07,Courtyard side,Long dimension,9960,mm,tentative,Check endpoints
+P23,S07,Living,Across,5140,mm,clear,
+P24,S07,Living,Along,3650,mm,clear,
+P25,S07,Living,Floor-to-ceiling height,3247,mm,tentative,Check digits
+P26,S07,Study,Across rear,2093,mm,clear,
+P27,S07,Study,Along,4265,mm,tentative,Check middle digits
+P28,S07,Study,Floor-to-ceiling height,2413,mm,clear,
+P29,S07,Study,Across including passage,3270,mm,clear,Not clear study width
+P30,S07,Living rear wall,Study segment,2200,mm,clear,
+P31,S07,Living rear wall,Passage segment,1010,mm,clear,
+P32,S07,Living rear wall,Wet area segment,1942,mm,clear,
+P33,S07,Wet area,Long arrow,4280,mm,clear,Check actual fixture endpoints
+P34,S07,Wet area,Across,1914,mm,tentative,
+P35,S07,Wet area,Floor-to-ceiling height,2490,mm,clear,
+P36,S07,Wet area,WC end segment,1081,mm,tentative,
+P37,S07,Kitchen,Across with tile,3097,mm,clear,
+P38,S07,Kitchen,Cooktop bench,660,mm,clear,
+P39,S07,Kitchen,Sink bench,675,mm,clear,
+P40,S07,Kitchen,Floor-to-ceiling height,2650,mm,clear,
+P41,S07,Dining,Circled across,3110,mm,clear,
+P42,S07,Kitchen and dining,INT,8160,mm,clear,Confirm endpoints
+P43,S07,Courtyard return,Across,2755,mm,clear,
+P44,S07,Courtyard return,Depth,1270,mm,clear,
+P45,S07,Right margin,Return sketch long,2790,mm,clear,Unlocated sketch
+P46,S07,Right margin,Return sketch short,1600,mm,clear,Unlocated sketch
+E01,S08,Rear left,Overall,3493,mm,clear,
+E02,S08,Rear left,Left to window,848,mm,tentative,Check last digit
+E03,S08,Rear left,Window width,1930,mm,clear,
+E04,S08,Rear left,Window to junction,715,mm,clear,
+E05,S08,Rear left,Local ground to underside of gutter,2858,mm,clear,
+E06,S08,Rear junction,Local ground to underside of gutter,2835,mm,tentative,Confirm digits
+E07,S08,Rear right,Overall,5460,mm,tentative,Confirm against chain
+E08,S08,Rear right,Junction to door,2090,mm,clear,
+E09,S08,Rear right,Door width,1025,mm,clear,
+E10,S08,Rear right,Door to corner,2345,mm,clear,
+E11,S08,Rear right,Window width,1930,mm,clear,
+E12,S08,Rear right,Window to corner,198,mm,clear,
+E13,S08,Rear right,Local ground to sill,1005,mm,clear,
+E14,S08,Rear right,Vertical note by window,2150,mm,tentative,Exterior heights from local ground; confirm endpoint before use
+E15,S08,Rear roof,Left slope,1730,mm,clear,Endpoints unclear
+E16,S08,Rear roof,Right slope,2000,mm,clear,Also shown by ridge detail
+E17,S08,Rear roof,Left angle,24,deg,tentative,Check notation
+E18,S08,Rear roof,Left parenthesis,30.9,deg,tentative,Alternate note
+E19,S08,Rear roof,Right angle,30.1,deg,tentative,Check notation
+E20,S08,Rear roof,Right parenthesis,29.3,deg,tentative,Alternate note
+E21,S08,Ridge detail,Angle,30,deg,clear,Do not generalise to all roofs
+E22,S08,Side profile,Short return,2530,mm,clear,Check limits
+E23,S08,Side profile,Chain first,6690,mm,tentative,Check digits
+E24,S08,Side profile,Chain second,7850,mm,clear,
+E25,S08,Side profile,Chain third,1300,mm,clear,
+E26,S08,Side profile,Written total,15840,mm,clear,Confirm endpoints
+E27,S08,Front gable sketch,Adjacent slope,30,deg,clear,Not necessarily front gable pitch
+E28,S08,Front gable,Rise,1029,mm,clear,Confirm reference lines
+E29,S08,Front gable,Outer vertical from local ground,2838,mm,tentative,Last digit unclear
+E30,S08,Front gable,Inner vertical from local ground,3420,mm,clear,Upper reference unclear
+E31,S08,Detail beside front gable,Eave overhang,600,mm,clear,Owner confirmed for illustrated detail
+E32,S08,Footnote,Front of house,540,mm,tentative,Unclear meaning and unit; do not scale by ten
