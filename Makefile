@@ -10,7 +10,20 @@ setup:
 		visualization/blender visualization/renders visualization/glb visualization/viewer \
 		schedules reviews/coordination reviews/approvals issues
 
-.PHONY: sheets ex01
+.PHONY: sheets ex01 layouts viewer-tools refresh-comparison
+viewer-tools:
+	mkdir -p build/layouts
+	npm install --prefix build/layouts --no-fund --no-audit --ignore-scripts --save-exact three@0.160.0 esbuild@0.28.2
+
+layouts: viewer-tools
+	uv run --locked python -m scripts.layout_review
+
+# Bundle only the schematic solids. Never copy the private HTML or DXF to web/.
+refresh-comparison: viewer-tools
+	NODE_PATH="$(CURDIR)/build/layouts/node_modules" build/layouts/node_modules/.bin/esbuild scripts/layout_review.js \
+		--bundle --minify --define:PUBLIC_REVIEW=true --outfile=web/layout-view.js \
+		--banner:js="$$(python3 -c 'from pathlib import Path; print("/*", Path("build/layouts/node_modules/three/LICENSE").read_text(), "*/")')"
+
 ex01:
 	uv run --locked python -m scripts.reconstruct
 

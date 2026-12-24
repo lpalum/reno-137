@@ -3,37 +3,39 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="An architectural study of the existing house. Explore the model, room views and drawings for review.">
+<meta name="description" content="Compare the existing house and the proposed renovation in 3D. Explore the rear suite, kitchen and two-stage design.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23183c36' d='M2 36V16L20 2l18 14v20H24V22h-8v14Z'/%3E%3C/svg%3E">
-<title>Reno 137 · Existing house</title>
+<title>Reno 137 · Compare the renovation in 3D</title>
+<style>
+#comparison{padding:32px 0}#comparison h1{font-size:clamp(34px,4.4vw,64px);margin:12px 0}#comparison iframe{display:block;width:100%;height:clamp(570px,72dvh,890px);border:1px solid var(--line);border-radius:12px;margin:20px 0 12px}#comparison p{max-width:85ch} @media(max-width:850px){#comparison iframe{height:825px}}
+</style>
 <link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
 </head>
 <body>
 <header><a class="brand" href="#home" aria-label="Reno 137 home"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M2 32V15L19 3l17 12v17H2m6 0V18h22v14M16 32V21h6v11M36 15l10 6v11H36"/></svg>Reno 137</a>
-<nav><a href="#designs">Designs</a><a href="#views">Views</a><a href="#drawings">Drawings</a><a href="costs.html">Costs</a><a href="guide.html">How AI helps</a><a href="workflow.html">Workflow</a></nav><a class="model" href="e03/model.html">Open 3D<span> ↗</span></a></header>
+<nav><a href="#designs">Designs</a><a href="#views">Views</a><a href="#drawings">Drawings</a><a href="costs.html">Costs</a><a href="guide.html">How AI helps</a><a href="workflow.html">Workflow</a></nav><a class="model" href="compare.html">Open 3D<span> ↗</span></a></header>
 <main id="home">
-<section class="hero">
-<div class="intro"><div class="eyebrow"><i></i> Existing conditions &nbsp; / &nbsp; E03</div>
-<h1>The existing <br>house<span>.</span></h1>
-<p>From the street gable to the rear lane, explore the rooms, courtyards and details of the house before renovation.</p>
-<div class="actions"><a class="button" href="e03/model.html">Tour existing house ↗</a><a class="text" href="#designs">See the renovation stages ↓</a></div></div>
-<figure><a href="e03/model.html"><img alt="Furnished cutaway showing the two front bedrooms, side courtyard and rear wing" src="e03/cutaway.jpg"></a><figcaption><span>01 &nbsp; / &nbsp; Furnished cutaway</span><span>Street → Lane</span></figcaption></figure>
+<section id="comparison">
+<div class="heading"><div><div class="eyebrow">Design review &nbsp; / &nbsp; S06</div><h1>Existing and proposed<span>.</span></h1></div><a class="button" href="compare.html">Open full viewer ↗</a></div>
+<p>Rotate both layouts together or switch between them from the same angle. Choose <strong>Rear rooms</strong> to see how the study becomes a primary suite.</p>
+<iframe title="Interactive 3D layout comparison" src="compare.html"></iframe>
+<p class="notice">Final proposal compared with today’s house. Illustrative 1,100 mm cut, not wall heights. Fittings are indicative; existing kitchen cabinetry is omitted. The dining table interpretation needs confirmation. No roof or ceiling shown.</p>
 </section>
 <section id="designs">
 <div class="eyebrow">Design development</div><h2>One renovation in two stages</h2>
 <div class="designs">
-<a href="e03/model.html#plan"><span class="eyebrow">Today</span><h3>Current house</h3><p>Two front bedrooms, a study and a combined bathroom and laundry.</p><span class="text">Explore the existing plan ↗</span></a>
+<a href="compare.html#existing/plan"><span class="eyebrow">Today</span><h3>Current house</h3><p>Two front bedrooms, a study and a combined bathroom and laundry.</p><span class="text">Explore the existing plan ↗</span></a>
 <article><span class="eyebrow">Stage 1</span><h3>Budget</h3><p>Add the rear suite and reshape the kitchen while retaining more of the family bathroom.</p></article>
-<article><span class="eyebrow">Stage 2</span><h3>Proposed</h3><p>Complete the family bathroom, laundry and kitchen. Check what can stay in place from Stage 1.</p></article>
+<a href="compare.html#proposed/rear"><span class="eyebrow">Stage 2</span><h3>Proposed</h3><p>Complete the family bathroom, laundry and kitchen. Check what can stay in place from Stage 1.</p><span class="text">Explore the proposed layout ↗</span></a>
 </div>
-<p class="notice">The model and drawings show the existing E03 study only. Exterior measurements and staged drawings are pending. Not for construction.</p>
+<p class="notice">Budget is an interim stage, not a separate design. It is not modelled here. The furnished tour and drawings below show the earlier E03 existing-house study only.</p>
 <div class="actions"><a class="button" href="costs.html">Plan staged costs →</a><a class="text" href="#notes">Site notes ↓</a></div>
 </section>
-<section id="views"><div class="heading"><div><div class="eyebrow">01 &nbsp; / &nbsp; Model views</div><h2>Inside and out</h2></div><a class="text" href="e03/perspectives.pdf">Perspective set · PDF ↗</a></div>
+<section id="views"><div class="heading"><div><div class="eyebrow">01 &nbsp; / &nbsp; Existing house · E03</div><h2>Inside and out</h2></div><a class="text" href="e03/perspectives.pdf">Perspective set · PDF ↗</a></div>
 <div class="gallery"><div class="picture"><a id="imageLink" href="e03/living.jpg"><img id="large" alt="Living room and corner fireplace" src="e03/living.jpg"></a><div class="arrows"><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button></div></div>
 <div class="caption"><div id="count" class="eyebrow"></div><div aria-live="polite"><h3 id="name">Living room</h3><p id="description"></p></div><a id="openView" class="text" href="e03/model.html#living">Explore this view in 3D ↗</a><div id="thumbnails" aria-label="Choose a view"></div><button class="share" id="shareView">Copy view link</button></div></div>
 </section>
-<section id="drawings"><div class="heading"><div><div class="eyebrow">02 &nbsp; / &nbsp; Drawing register</div><h2>Architectural drawings</h2></div><a class="button" href="e03/drawings.pdf" download>Download set · PDF ↓</a></div>
+<section id="drawings"><div class="heading"><div><div class="eyebrow">02 &nbsp; / &nbsp; Existing drawings · E03</div><h2>Architectural drawings</h2></div><a class="button" href="e03/drawings.pdf" download>Download set · PDF ↓</a></div>
 <p class="notice">Review set · A3 · Dimensions unverified. Do not scale or use for construction.</p>
 <div id="sheets"></div><noscript><a href="e03/drawings.pdf">Open the complete review PDF</a></noscript>
 </section>
@@ -43,5 +45,5 @@
 <article><h3>Original details</h3><p>Fireplaces, joinery and trim are interpretations of earlier plans and photographs. The palette illustrates character, not selected products.</p></article></div>
 </section>
 <section class="guide-link"><div><div class="eyebrow">New to design software?</div><h2>How AI helps with a renovation</h2><p>Try six examples from this house. Check conflicting plans, change the kitchen layout and plan bathroom access during the renovation.</p></div><a class="button" href="guide.html">Read the introduction →</a></section>
-</main><footer><span>Reno 137 &nbsp; / &nbsp; E03 &nbsp; · &nbsp; For discussion only</span><a href="#home">Back to top ↑</a></footer>
+</main><footer><span>Reno 137 &nbsp; / &nbsp; Design review · Not for construction</span><a href="#home">Back to top ↑</a></footer>
 </body></html>

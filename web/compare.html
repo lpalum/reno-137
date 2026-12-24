@@ -1,1 +1,23 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Design update · Reno 137</title><link rel="stylesheet" href="site.css"><main><section><h1>Design update</h1><p>The earlier comparisons have been retired. Neither former model represents the staged renovation.</p><div class="actions"><a class="button" href="index.html#designs">View the current design</a><a class="text" href="e03/model.html">Tour the existing house ↗</a></div></section></main></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="data:,">
+<title>Existing and Proposed · Reno 137</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#193a40;font:14px/1.4 system-ui;min-height:100dvh;display:flex;flex-direction:column}header,nav,footer,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px}header,footer,.bar{justify-content:space-between;padding:12px 2vw}header{background:#173a40;color:#fff}a{color:inherit}header a{font-weight:600;text-decoration:none;font-size:16px}button{background:white;color:#194249;font:inherit;padding:6px 11px;border:1px solid #d6dedb;border-radius:6px;cursor:pointer}button[aria-pressed=true],button:hover{background:#00776d;color:#fff;border-color:#00776d}button:focus-visible,a:focus-visible{outline:3px solid #e29345}.bar,footer{background:white;border-block:1px solid #ccd6d4}input{accent-color:#00776d}label{white-space:nowrap}main{position:relative;flex:1;min-height:370px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}.title{position:absolute;font-weight:700;pointer-events:none}.title small{display:block;font-size:10px;letter-spacing:1px;color:#617679}.tag{font-size:12px;position:absolute;transform:translate(-50%,-50%);padding:2px 5px;border-radius:4px;background:#fffffff0;box-shadow:0 1px 3px #1232;pointer-events:none;white-space:nowrap}#divider{position:absolute;background:#c5d3d0;pointer-events:none}footer{font-size:12px;color:#53666b}footer strong{color:#9a4029}#fallback{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;z-index:2;background:#f6f5ef;text-align:center}#fallback img{width:100%;height:100%;min-height:0;object-fit:contain}main.ready #fallback{display:none}.embedded header>a{display:none}.embedded header{justify-content:center}#legacy{padding:7px 15px;background:#fce9d6;text-align:center}
+@media(max-width:760px){main{min-height:550px}header,.bar,footer{padding:9px;justify-content:center}header a{font-size:13px}body{font-size:12px}button{padding:6px 8px}.tag{font-size:10px}.title{font-size:12px}.title small{font-size:9px}footer{text-align:center}}
+</style></head><body>
+<header><a href="index.html">← Reno 137</a><nav aria-label="Layout"><button data-mode="0">Existing</button><button data-mode="1">Proposed</button><button data-mode="both" aria-pressed="true">Compare</button></nav><a href="e03/model.html">E03 room tour ↗</a></header>
+<div id="legacy" hidden>The earlier options have been retired. This compares the current house with the final proposal.</div>
+<div class="bar"><nav aria-label="Camera"><button data-view="house">Whole house</button><button data-view="rear">Rear rooms</button><button data-view="plan">Plan</button><button data-view="suite">Suite</button><button data-view="kitchen">Kitchen</button></nav>
+<nav aria-label="Display"><label><input id="labels" type="checkbox" checked> Labels</label><label><input id="fit" type="checkbox" checked> Fittings</label><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></nav></div>
+<main><canvas aria-label="Existing and final Proposed cutaways with shared camera"></canvas><div id="divider"></div><div id="fallback"><img src="layout-preview.png" alt="Existing study and bathroom at left; proposed rear bedroom, ensuite, laundry and galley kitchen at right"><p>Static comparison · Enable JavaScript and WebGL for 3D controls.</p></div></main>
+<footer><span>Drag to orbit · Right-drag to pan · Pinch or scroll to zoom</span><strong>Design study only · Not for construction</strong></footer>
+<script>
+if(window.top!==window.self) document.body.classList.add('embedded');
+function checkBookmark(){document.querySelector('#legacy').hidden=!['#option-a','#option-b'].includes(location.hash)}
+checkBookmark();addEventListener('hashchange',checkBookmark);
+if(document.querySelector('canvas').getContext('webgl2',{antialias:true,alpha:true})){
+  const script=document.createElement('script');script.src='layout-view.js';document.body.append(script);
+}else{document.querySelectorAll('button,input').forEach(control=>control.disabled=true)}
+</script></body></html>

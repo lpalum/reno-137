@@ -16,7 +16,9 @@ The site is a review copy, not a construction issue or the master project record
 
 ## Current design
 
-`index.html#designs` describes the current house and one staged renovation. Old `compare.html` bookmarks display a retirement notice. The tour and drawings are existing-only E03, not S06. Never add the working CAD or local review exports to Pages without separate review and permission.
+`index.html#comparison` embeds `compare.html`. The camera is shared across Existing and final Proposed; Budget is not modelled. Test `compare.html#existing/plan`, `compare.html#proposed/rear` and `compare.html#compare/suite`. Old `#option-a` and `#option-b` links show a retirement notice and the current pair, not the former alternatives. The furnished tour and drawings remain existing-only E03.
+
+`make refresh-comparison` uses Node/npm and Python 3 to rebuild `web/layout-view.js` from `scripts/layout_review.js` without reading the private DWG/DXF. The schematic geometry is still downloadable. Check the embedded and standalone views, labels, mobile layout and no-WebGL fallback. After geometry changes recapture the standalone viewer’s `main` element at 1440 × 920 browser size as `web/layout-preview.png`. Never substitute `build/layouts/compare.html`: it contains raw CAD paths and GLB export controls. The Pages snapshot must not contain these, EX01 files or private source identifiers.
 
 ## First deployment
 

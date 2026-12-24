@@ -5,6 +5,7 @@ import re
 import pytest
 
 from scripts import reconstruct as ex
+from scripts.layout_review import layouts
 
 
 def test_clear_height_volumes(tmp_path):
@@ -29,6 +30,27 @@ def test_review_requires_known_conversion(tmp_path, monkeypatch):
     monkeypatch.setattr(ex, "SOURCE", path)
     with pytest.raises(ValueError):
         ex.source()
+
+
+@pytest.mark.skipif(
+    not ex.SOURCE.exists(), reason="private S06 conversion not available"
+)
+def test_layout_alignment():
+    existing, proposed = layouts()
+    assert len(existing) == 257 and len(proposed) == 798
+    for paths in (existing, proposed):
+        assert not any(layer == "A-DEMO" for layer, _ in paths)
+
+    def wall_points(paths):
+        return {
+            p for layer, points in paths if layer.startswith("A-WALL") for p in points
+        }
+
+    before, after = map(wall_points, (existing, proposed))
+    assert {(0, 0), (5470.5, 0), (1677.5, 3771), (207.5, 7555)} <= before & after
+    assert (0, 18442) in after - before
+    assert (5460, 15912) in before - after
+    assert (8953, 8737) in after - before
 
 
 @pytest.mark.skipif(

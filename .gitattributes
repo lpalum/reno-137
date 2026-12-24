@@ -2,3 +2,4 @@
 *.pdf binary
 # Generated Three.js bundle includes embedded shader source.
 web/*/model.html -diff linguist-generated=true
+web/layout-view.js -diff linguist-generated=true

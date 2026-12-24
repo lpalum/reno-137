@@ -27,13 +27,17 @@ Historical only — open the superseded studies on macOS from the repository roo
 open visualization/viewer/layouts/index.html visualization/viewer/Reno.html
 ```
 
+## Compare Existing and Proposed locally
+
+Run `make layouts` with Node/npm, uv and the [private S06 inputs](docs/02-existing.md#ex01--existing-house-review). Open `build/layouts/compare.html` directly in a WebGL browser. The [layout comparison](docs/03-concepts.md#local-3d-comparison) is self-contained after generation. It is not part of Pages.
+
 ## Local existing-house review
 
 `make ex01` requires the private S06 source pair. Open `build/ex01/existing.html` for the CAD cutaway and seven clear-height volumes or `build/ex01/existing.pdf` for five A3 review sheets. The roof and elevations are partial evidence diagrams. EX01 is separate from the historical E03 viewer and is not published.
 
 ## Companion website
 
-Run `make preview-pages` and open [the local website](http://127.0.0.1:8137/) to review the curated E03 drawings, perspectives and interactive house model. This works from the checked-in snapshot without installing CAD software. [GitHub Pages setup and publication checklist](docs/website.md). Publishing is a separate, manual action.
+Run `make preview-pages` and open [the local website](http://127.0.0.1:8137/) to compare Existing and Proposed in 3D and explore the separate E03 room tour and drawings. The homepage uses simplified cutaways without the private CAD paths or export controls. This works from the checked-in snapshot without installing CAD software. [GitHub Pages setup and publication checklist](docs/website.md). Publishing is a separate, manual action.
 
 ## BIM workbench
 

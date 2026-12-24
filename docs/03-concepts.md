@@ -4,6 +4,12 @@
 
 Develop one design. Use the existing plan in S06 as the working baseline, subject to field checks. Budget is an occupied interim state, not a competing design. Proposed is the intended end state. Neither is an instruction to build.
 
+## Local 3D comparison
+
+`make layouts` builds `build/layouts/compare.html` from the same private S06 DWG and DXF as [EX01](02-existing.md#ex01--existing-house-review). npm installs the pinned viewer dependencies under `build/`. Open the generated HTML offline. Compare uses a shared camera; choose Rear rooms, Suite or Kitchen, then alternate Existing and Proposed at the same angle. CAD only shows translated source paths. GLB buttons export the full cutaways in metres, including linework, irrespective of visibility controls. Keep all exports private.
+
+This compares the existing house directly to the final D003 design, not the intermediate D004 stage or a demolition scope. The two groups share EX01's local axes, aligned floors and front corner after translation only. Source picks for wall faces, joinery and fittings are specific to this conversion. CAD blocks may be incomplete; REGION is omitted. The 1,100 mm cut, window markers, furniture heights, colours and fixture forms are illustrative. The existing kitchen cabinetry is absent from the CAD trace. The unlabelled dining rectangle is shown as a table; confirm its use, the adjoining joinery and the capacity of the laundry run in LT. Do not infer new wall scope from colours or price from these models. Roof, ceiling, structure and site constraints remain unresolved. The E03 website, EX01 IFC, schedules and pricing are not updated by this study.
+
 ## Stage review from the DWG
 
 The following is a visual read of the five plan groups, not a measured takeoff. Confirm layer assignments, blocks and room uses in AutoCAD LT. The plain `demo` plan appears to show removal from Existing, **not** from Budget. Do not issue it as Stage 2 demolition.

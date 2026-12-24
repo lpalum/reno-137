@@ -57,11 +57,19 @@ openPose();window.addEventListener('hashchange',openPose);
 
 
 def assemble():
-    paths = ['index.html','costs.html','compare.html','guide.html','guide.js','workflow.html','site.css','site.js'] + ['e03/'+asset for asset in ASSETS]
+    paths = ['index.html','costs.html','compare.html','layout-view.js','layout-preview.png','guide.html','guide.js','workflow.html','site.css','site.js'] + ['e03/'+asset for asset in ASSETS]
     for path in paths:
         src=WEB/path
         if not src.is_file() or not src.stat().st_size or src.resolve()!=src:
             raise ValueError(f'Missing or unsafe file: {path}')
+    # The private viewer has the same filename, but contains raw CAD paths and exports.
+    comparison_html = (WEB/'compare.html').read_text()
+    bundle = (WEB/'layout-view.js').read_text()
+    if 'layout-view.js' not in comparison_html or any(
+        marker in comparison_html or marker in bundle
+        for marker in ('id="geometry"', 'data-download', 'A-WALLS EXISTING', 'A-WALLS PROPOSED', '-cutaway.glb')
+    ):
+        raise ValueError('Check comparison snapshot: only the schematic viewer belongs in Pages')
     if OUTPUT.exists():
         rmtree(OUTPUT)
     (OUTPUT/'e03').mkdir(parents=True)
